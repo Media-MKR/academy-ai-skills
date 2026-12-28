@@ -8,7 +8,7 @@ description: Use before a course site is published or shown to customers, after 
 Check it, do not guess. Every line below is a thing you did, with what you saw.
 
 1. In `site/`: `npm test`, then `npm run check`. Fix the cause of each failure. Never edit the test or the checker to get past it.
-2. Open every page at 375 px and at desktop width and look at the screenshots: overflow, cut Arabic text, broken images, empty sections, unreadable contrast.
+2. Open every page at 375 px and at desktop width (`node tools/shot.mjs <address> <name>`) and look at the pictures: overflow, cut Arabic text, broken images, empty sections, unreadable contrast.
 3. Click every link and button. Send one request of each kind with correct data, one with a wrong phone number, and find the correct one in the dashboard.
 4. Read every sentence as the customer: is it true, does it come from the student, is it said once?
 5. Site language: no sentence in another language left by mistake.

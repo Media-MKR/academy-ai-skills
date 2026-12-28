@@ -26,6 +26,6 @@ The student opens the dashboard with the password in `site/admin-password.txt`. 
 | quote | the agreed amount appears in income only at "مقبول" |
 | contact | the request arrives and can be followed to "مغلق" |
 
-Limits to tell the student: one delivery price for all regions, orders with one product each, one password for the whole team, no automatic message to the customer. Each is a possible later improvement, not a fault.
+Limits to tell the student: one customer per appointment time, one delivery price for all regions, orders with one product each, one password for the whole team, no automatic message to the customer. Each is a possible later improvement, not a fault.
 
 After «موافق» update `PROJECT.md`: next skill `mkr-academy:review`.

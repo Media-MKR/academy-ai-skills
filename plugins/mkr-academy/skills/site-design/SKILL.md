@@ -14,7 +14,26 @@ Ask one question: "عندك موقع أو صورة عاجبتك؟ ابعث ال�
 - **Link**: open it on desktop and phone width. **Picture**: look at it. Write down its structure, spacing, type scale, image treatment and motion. Take those ideas; write your own code, texts and images. Never take its logo, photos or text.
 - **Nothing**: look at 2 or 3 good current sites of the same trade if a browser or web search is available, then make 3 directions.
 
-Three directions means three small real pages: `site/designs/1.html`, `2.html`, `3.html`. Each shows the first screen plus one section, with the student's real name, headline and colours. They differ in layout, type and image treatment, not only in colour. Give each a two-word name and one sentence on who it suits, recommend one, and open them for the student. They choose with a number.
+Three directions means three real home pages: `site/designs/1.html`, `2.html`, `3.html`. Each has the header, the full first screen, the offer section and one trust section, with the student's real name, headline, prices and colours. They differ in composition, type and image treatment, not only in colour. Bring each to the finish line below before the student sees it, then give each a two-word name and one sentence on who it suits, and recommend one. They choose with a number.
+
+### Pictures
+
+A site is judged by its pictures first. Look for the student's photos. When there are none, choose now, not at the end:
+
+1. Give the student 3 or 4 ready image prompts to paste in ChatGPT or Gemini: the place, the material, the hands at work, the mood of the brand, with the brand's light and colours and the ratio needed. They save the files in `photos/`. Do not wait for them: continue with a large illustration.
+2. The illustration is a real drawing for this trade in SVG or CSS: layered shapes, folds, seams, texture, shadow, two or three tones for each colour. A flat symbol the size of an icon does not carry a first screen.
+3. Pictures of the product itself must be the student's real photos. A stand-in is saved as `temp-<name>` with `tools/photo.mjs`; the page check refuses to publish it. Real photos come with the content lesson at the latest.
+
+### Finish line for every page you show
+
+Take pictures with `node tools/shot.mjs <file or address> <name>` in `site/`, open both PNG files and compare with this list. Fix and take them again until every line is true. Expect two or three rounds.
+
+- The first screen is full at 1280 × 800: the visual covers at least 40% of it, and the headline, button and one proof are visible without scrolling. Nothing floats in an empty page.
+- Clear steps in size: headline 48 to 88 px on desktop and 34 to 44 px on phone, body 17 to 19 px, small text 14 px or more.
+- Sections have different compositions and backgrounds, with generous and equal spacing between them. The content uses the width: no narrow strip in the middle of a wide screen.
+- One detail could only belong to this brand, used in three places: a stitch line, a cut corner, a pattern from the logo.
+- Hover, focus and pressed states exist. Links and form fields never show the browser's default look.
+- Phone: one column, the main button within reach, nothing cut or overflowing.
 
 ## 2. Write the design rules
 
@@ -32,7 +51,7 @@ Replace `public/index.html` and add the other pages as plain HTML, CSS and JS in
 
 - Build and check at 375 px first, then desktop. Touch targets 44 px. No sideways scrolling.
 - Arabic: `lang="ar" dir="rtl"`, logical CSS (`margin-inline`, `inset-inline`), no letter-spacing, never split a word into letters. Phone numbers and prices stay readable left to right.
-- Images: WebP, with width and height, lazy below the first screen. Use the student's photos. Without photos, use typography, colour, shape and icons drawn as SVG, and add the photos to Missing. A generated image is labelled as an illustration.
+- Images: WebP, with width and height, lazy below the first screen. Use the student's photos. A generated picture never pretends to be the student's product, place, team or customer.
 - Motion: a few short CSS transitions that explain something, off under `prefers-reduced-motion`.
 - Every form has visible labels, an error message in place, a disabled button while sending, a clear thank-you with the request number, and the hidden trap field `<input name="website" tabindex="-1" autocomplete="off" hidden>`.
 - Page title and `meta name="description"` on every page. One h1.
@@ -43,4 +62,4 @@ Look at your own screenshots and fix each one you see: glowing blobs or purple g
 
 ## 5. Show it
 
-`npm run dev`, open the site for the student on desktop and phone width, and list in 3 lines what they see. Apply their changes one at a time and show each. Delete `site/designs/` after the choice. After «موافق» update `PROJECT.md`: next skill `mkr-academy:dashboard`.
+Bring every page to the finish line first. Then `npm run dev`, open the site for the student on desktop and phone width, and list in 3 lines what they see. Apply their changes one at a time and show each. Delete `site/designs/` after the choice. After «موافق» update `PROJECT.md`: next skill `mkr-academy:dashboard`.

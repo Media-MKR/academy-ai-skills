@@ -7,6 +7,8 @@ Cloudflare Worker (`src/worker.js`) + D1 database (`schema.sql`) + plain pages (
 ## Commands
 `npm run setup` password file and local database · `npm run dev` see it locally · `npm test` · `npm run check` page mistakes · `npm run publish-site` go online
 
+`node tools/shot.mjs <address or file> [name]` pictures of a page on phone and desktop · `node tools/photo.mjs <photo> <name> [width]` light WebP in `public/img/`
+
 ## API for the pages
 Helpers in `/lib.js`: `api(path, options)`, `sendForm(form, { done, failed })`, `price(units, site)`, `esc(text)`. Put `esc()` around every value from the API that goes into HTML.
 

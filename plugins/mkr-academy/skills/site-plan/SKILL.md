@@ -11,9 +11,10 @@ Read `PROJECT.md` and the brand and text files first. Without `PROJECT.md`, use 
 
 The same tested base serves every student: Cloudflare Worker + D1 database + dashboard. It lives in `../../starter` next to this skill's folder.
 
-1. `node -v` must be 22.13 or newer. If not, the student installs the LTS version from nodejs.org and reopens the app.
-2. Copy `starter` to `site/` in the project. If `site/` already exists, keep it and continue from it.
-3. In `site/`: `npm install`, set `name` in `package.json` and `wrangler.jsonc` to a short Latin name, edit `src/site.js` (kinds, currency, decimals, timezone, prefix, regions), then `npm run setup` and `npm test`.
+1. Run one command, with the full path of `../../tools/new-site.mjs` and a short Latin name for the project: `node <path>/new-site.mjs . zoghba`. Tell the student first that it copies files into `site/` on their computer and publishes nothing. It copies, installs, creates the local database and the dashboard password, and runs the tests. It refuses to touch an existing `site/`.
+2. Edit `site/src/site.js`: kinds, currency, decimals, timezone, prefix, regions.
+
+The base is ready before the plan is shown. If the command is refused or fails, solve that first: nothing after this step works without it.
 
 Read `../../starter/README.md` for what the base already does. Do not rewrite it, replace it with a framework, or add another database.
 
@@ -26,7 +27,7 @@ Write `site-plan.md`, one screen long, with these parts in this order:
 3. **Pages**: a table with page, what it answers for the customer, sections in order.
 4. **Texts**: headline (a result for the customer, in their words), subheadline, the answers to the 3 biggest doubts, FAQ from real questions.
 5. **Items**: the products, services or treatments to enter, with price or "on request".
-6. **Missing**: photos and facts the student must give.
+6. **Missing**: facts the student must give, and the list of photos needed with what each one shows.
 
 | Kind | Pages | Sections that decide |
 |---|---|---|
