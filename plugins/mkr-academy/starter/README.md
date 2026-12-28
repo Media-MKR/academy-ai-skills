@@ -1,0 +1,35 @@
+# The base of every course site
+
+Cloudflare Worker (`src/worker.js`) + D1 database (`schema.sql`) + plain pages (`public/`) + dashboard (`public/admin/`). No framework.
+
+`src/site.js` says which kinds of requests the site takes. Everything else follows it.
+
+## Commands
+`npm run setup` password file and local database · `npm run dev` see it locally · `npm test` · `npm run check` page mistakes · `npm run publish-site` go online
+
+## API for the pages
+Helpers in `/lib.js`: `api(path, options)`, `sendForm(form, { done, failed })`, `price(units, site)`, `esc(text)`. Put `esc()` around every value from the API that goes into HTML.
+
+| Call | Gives |
+|---|---|
+| `GET /api/site` | `settings` (name, headline, about, phone, whatsapp, fee...), `kinds`, `currency`, `decimals`, `regions`, `items[]` |
+| `GET /api/slots?day=2027-01-31` | free hours, `["09:00", ...]` |
+| `POST /api/requests` | `{ id, number, total }`, or `{ error }` in Arabic |
+
+An item: `{ id, name, section, description, price, variants: [{ id, label, stock }], images: ["/api/img/1"] }`. `price` null = on request, `stock` null = unlimited. Amounts are whole numbers of the smallest unit: show them with `price()`.
+
+Request fields: always `kind`, `name`, `phone`; optional `email`, `message`, `item_id`.
+`order` adds `item_id`, `variant_id` (when there are several), `qty`, `region`, `address`. `digital` adds `item_id`, `email`. `booking` adds `day`, `slot`.
+
+```html
+<form id="buy"><input type="hidden" name="kind" value="order"><!-- labelled fields --><p role="alert"></p><button type="submit">اطلب الآن</button></form>
+<script type="module">
+  import { sendForm } from '/lib.js';
+  const form = document.querySelector('#buy');
+  sendForm(form, { done: (r) => { form.textContent = `وصلنا طلبك رقم ${r.number}`; }, failed: (m) => { form.querySelector('[role=alert]').textContent = m; } });
+</script>
+```
+
+New texts the student should edit: add the key to the `settings` insert in `schema.sql` and run `npm run setup`; it appears in the dashboard. Keys starting with `_` stay private.
+
+Already handled: prices computed on the server, stock moves once, no double booking, login limit, spam limit, private costs, Excel export.

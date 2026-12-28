@@ -1,0 +1,75 @@
+---
+name: start
+description: Use when a student of the MKR Academy course starts, resumes or is lost in their project ("ابدأ", "نكمل", "وين وصلت", "مشروعي", "الدرس الموالي", start, continue, where am I), when a project folder has no PROJECT.md yet, or when the student describes a business idea to build with the course.
+---
+
+# Start or resume a course project
+
+One path for every student. What changes is the project type, never the steps. The student is a beginner who does not read code.
+
+## The path
+
+| Stage | Result | Skill |
+|---|---|---|
+| idea | customer, offer, price, difference | this one (below) |
+| brand | name, logo, colours, fonts, tone, texts | this one collects them |
+| website | pages, design, dashboard, published link | `site-plan` → `site-design` → `dashboard` → `review` → `publish` |
+| payment | the site accepts payment | coming with a course update |
+| content | photos, video, voice | coming with a course update |
+| meta | page, pixel, catalogue | coming with a course update |
+| ads | first campaign and first decision | coming with a course update |
+| growth | improvement, automation | coming with a course update |
+
+A stage marked "coming" has no skill yet: say that the next lesson brings it, and stop there.
+
+## Do this
+
+1. `PROJECT.md` exists: read it, tell the student in two lines where they are and what comes next, then open the skill named under NOW.
+2. No `PROJECT.md`: read whatever earlier lessons left in the folder: strategy, brand guide, texts, logo, colours, images, `مشروعي.html`, `المرحلة-*` files, `01-strategy.md`, `02-brand.md`. Use them. Ask nothing they already answer.
+3. Ask for what is still missing, in ONE message of at most 5 short questions with an example answer for each. Wait.
+4. Choose the type from the table and say it in one sentence so the student can correct it.
+5. Write `PROJECT.md` from the template and show the summary. Wait for «موافق».
+
+## Project types
+
+| Type | Examples | `kinds` in the site | Main button | Dashboard |
+|---|---|---|---|---|
+| Physical product | clothes, watches, food | `order` | اطلب الآن | products, stock by size/colour, orders, delivery, profit |
+| Digital product | course, book, templates | `digital` | احصل عليه | products, buyers, sent or not |
+| Service | repair, design, cleaning | `quote`, or `booking` when it has fixed hours | اطلب عرض سعر | requests, agreed price, follow-up |
+| Specialist | clinic, lawyer, coach, salon | `booking` | احجز موعدًا | calendar hours, appointments, absences |
+| Factory / B2B | supplier, workshop | `quote` | اطلب تسعيرة | catalogue, price requests, won or lost |
+| Finance / consulting | accountant, adviser | `contact` or `booking` | اطلب اتصالًا | contact requests, follow-up |
+
+A mixed project combines kinds, for example a salon that also sells products: `booking`, `order`.
+Doctors, lawyers, pharmacists, accountants and other regulated professions: education and contact details only. No prices, before/after photos, patient stories or superlatives until the student confirms the rules of their professional body allow them.
+
+## PROJECT.md template
+
+```markdown
+# <project name>
+## NOW
+Stage: website / plan. Next skill: mkr-academy:site-plan
+## Project
+Type: <type> · kinds: <kinds> · Country, currency, language: <...>
+Customer: <who, in one sentence>
+Offer: <what, price or "on request">
+Why us: <the real difference>
+Contact: <phone, WhatsApp, address, hours: or "missing">
+## Brand
+Name, tone, colours (hex), fonts, logo file, texts file
+## Decisions
+- <date>: <what the student approved>
+## Missing
+- <what the student still has to give>
+```
+
+## Rules in every stage
+
+- Talk to the student in simple Arabic, or in the language they write in. One step at a time, few lines, no code in the chat.
+- The next step starts only after «موافق». When they approve, change something or finish a step, update `PROJECT.md` in the same turn: NOW, Decisions, Missing. It is the only memory that survives a closed computer.
+- Every fact on the site comes from the student or their files. What is unknown goes under Missing and stays off the page. That covers customer reviews, numbers, years of experience, certificates, addresses and prices.
+- No copying of another brand's name, logo or product design.
+- Passwords, keys and card numbers never enter the chat. The student types them where they belong.
+- Ask before anything that publishes, pays or deletes. Say which part is free and which costs money.
+- Work only inside the project folder.

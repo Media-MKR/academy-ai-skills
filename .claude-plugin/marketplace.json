@@ -1,0 +1,8 @@
+{
+  "name": "mkr-academy",
+  "owner": { "name": "Academy MKR" },
+  "description": "Skills for the Academy MKR AI course",
+  "plugins": [
+    { "name": "mkr-academy", "source": "./plugins/mkr-academy", "description": "From an idea to a business that sells online: one path, adapted to each student's project." }
+  ]
+}

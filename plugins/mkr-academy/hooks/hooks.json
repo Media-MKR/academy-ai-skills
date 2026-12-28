@@ -1,0 +1,8 @@
+{
+  "description": "Reminds Claude to continue from PROJECT.md in every new, resumed or compacted session",
+  "hooks": {
+    "SessionStart": [
+      { "matcher": "startup|resume|clear|compact", "hooks": [{ "type": "command", "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/session-note.txt\"", "timeout": 10 }] }
+    ]
+  }
+}

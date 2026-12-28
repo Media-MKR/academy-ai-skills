@@ -1,0 +1,1 @@
+MKR Academy: if the current folder has a PROJECT.md, it is a course project. Read PROJECT.md before answering anything about it, continue from its NOW section, and use the mkr-academy skill it names. If there is no PROJECT.md and the user is not talking about their course project, ignore this note.

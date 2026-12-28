@@ -1,0 +1,19 @@
+---
+name: review
+description: Use before a course site is published or shown to customers, after any big change to it, or when the student asks whether it is ready, professional or has mistakes ("هل هو جاهز", "راجع الموقع", "فيه أخطاء", check, review, test the site).
+---
+
+# Is it ready for a real customer?
+
+Check it, do not guess. Every line below is a thing you did, with what you saw.
+
+1. In `site/`: `npm test`, then `npm run check`. Fix the cause of each failure. Never edit the test or the checker to get past it.
+2. Open every page at 375 px and at desktop width and look at the screenshots: overflow, cut Arabic text, broken images, empty sections, unreadable contrast.
+3. Click every link and button. Send one request of each kind with correct data, one with a wrong phone number, and find the correct one in the dashboard.
+4. Read every sentence as the customer: is it true, does it come from the student, is it said once?
+5. Site language: no sentence in another language left by mistake.
+6. Legal minimum: contact details, delivery and returns for a shop, and a privacy text that says which data is taken and why. Tell the student that the exact legal rules of their country need checking.
+
+Report to the student in Arabic with three short lists: جاهز, أصلحته, ينقص منك. A site with anything under "ينقص منك" that a customer would notice is not ready: say so.
+
+When it is ready and the student says «موافق», update `PROJECT.md`: next skill `mkr-academy:publish`.

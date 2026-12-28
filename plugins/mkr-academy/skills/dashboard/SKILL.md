@@ -1,0 +1,31 @@
+---
+name: dashboard
+description: Use when the look of a course site is approved and the student needs the control panel, or wants to add products, prices, hours, stock, orders, appointments or profit ("لوحة التحكم", "الداشبورد", "كيفاش نزيد منتوج", "نبدل السعر", admin, dashboard).
+---
+
+# The dashboard
+
+The base already has a working `/admin/`: requests with status and history, items with photos and stock per size or colour, customers, profit and expenses, appointment hours, settings, Excel export. The student's `kinds` in `src/site.js` decide which screens and statuses appear. Your work is to fit it, fill it and teach it.
+
+## Do this
+
+1. **Brand**: set only the first lines of `public/admin/admin.css` (`--brand`, `--on-brand`, `--font`). Keep contrast at 4.5:1.
+2. **Fill**: enter the student's real items, delivery prices, hours and texts through the dashboard or its API. Unknown price: leave it empty, it shows "حسب الطلب".
+3. **Fit**: compare the screens with how this student works. Add a field or screen only when the student names a daily task the base cannot do. Then change `schema.sql`, `src/worker.js` and `public/admin/admin.js` together and add a test.
+4. **Try the full round with the student**: send a request from the site as a customer, find it in the dashboard, move it to the last status, and look at stock and profit or the calendar. Then delete nothing: mark the test request cancelled.
+
+The student opens the dashboard with the password in `site/admin-password.txt`. Do not read that file, print it or put it in a prompt.
+
+## What each kind must prove in the test
+
+| Kind | Proof |
+|---|---|
+| order | stock goes down once at "مؤكد", returns at "مرتجع"; profit = received − cost − delivery − ads |
+| digital | an email is required; statuses paid and sent. Automatic delivery comes with the payment lesson |
+| booking | a taken hour disappears from the site; a closed day shows nothing |
+| quote | the agreed amount appears in income only at "مقبول" |
+| contact | the request arrives and can be followed to "مغلق" |
+
+Limits to tell the student: one delivery price for all regions, orders with one product each, one password for the whole team, no automatic message to the customer. Each is a possible later improvement, not a fault.
+
+After «موافق» update `PROJECT.md`: next skill `mkr-academy:review`.
