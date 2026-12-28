@@ -17,9 +17,9 @@ Explain first, in these words or simpler: "موقعك الآن ملفات في �
 
 ## Publish
 
-Run `npm run publish-site` in `site/`. It is the only way to publish: tests, page check, database backup, deploy, tables, dashboard password, live check. It stops at the first failure.
+Run `npm run publish-site` in `site/`. It is the only way to publish: tests, page check, database backup, deploy, tables, content (first time only), dashboard password, live check. It stops at the first failure.
 
-Then open the live link yourself: every page, one test request, the dashboard login page. The student logs in with `admin-password.txt` and marks the test request cancelled. Items entered locally do not travel: enter them in the live dashboard, or copy the `items`, `variants`, `images` and `settings` tables with `wrangler d1 export` and `d1 execute --remote` before the first real customer. Never overwrite a live database that has real requests.
+Then open the live link yourself: every page, one test request, the dashboard login page. The student logs in with `admin-password.txt` and marks the test request cancelled. From now on the live dashboard is where the student changes prices, stock and texts. Changes made in the local dashboard stay on the computer, and a live database with real requests is never overwritten.
 
 Give the student: the site link, the dashboard link, and the sentence "أي تغيير جديد: اطلبه مني، شوفه على حاسوبك، ثم قل انشر".
 

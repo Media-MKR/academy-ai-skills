@@ -27,12 +27,12 @@ async function items(env, isAdmin) {
   const [list, variants, images] = await Promise.all([
     all(env, `SELECT * FROM items ${isAdmin ? '' : 'WHERE hidden=0'} ORDER BY id DESC`),
     all(env, 'SELECT id,item_id,label,stock FROM variants ORDER BY id'),
-    all(env, 'SELECT id,item_id FROM images ORDER BY id'),
+    all(env, 'SELECT id,item_id,url FROM images ORDER BY id'),
   ]);
   return list.map(({ cost, hidden, ...i }) => ({
     ...i, ...(isAdmin && { cost, hidden }),
     variants: variants.filter((v) => v.item_id === i.id).map(({ item_id, ...v }) => v),
-    images: images.filter((x) => x.item_id === i.id).map((x) => `/api/img/${x.id}`),
+    images: images.filter((x) => x.item_id === i.id).map((x) => (isAdmin ? { id: x.id, src: x.url ?? `/api/img/${x.id}` } : x.url ?? `/api/img/${x.id}`)),
   }));
 }
 
@@ -291,7 +291,7 @@ async function handle(req, env) {
   }
   const img = req.method === 'GET' && /^img\/(\d+)$/.exec(path);
   if (img) {
-    const row = await one(env, 'SELECT data FROM images WHERE id=?', Number(img[1]));
+    const row = await one(env, 'SELECT data FROM images WHERE id=? AND data IS NOT NULL', Number(img[1]));
     need(row, 'غير موجود', 404);
     // Image ids are never reused (AUTOINCREMENT), so a long cache is safe.
     return new Response(new Uint8Array(row.data), { headers: { 'content-type': 'image/webp', 'cache-control': 'public, max-age=31536000, immutable' } });

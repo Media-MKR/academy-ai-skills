@@ -1,3 +1,4 @@
+-- Tables and empty defaults. The student's own values go in content.sql, not here.
 -- Safe to run again: it only creates what is missing and never overwrites saved data.
 -- items = what the business offers: product, service, file, treatment, catalogue line.
 CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY, name TEXT NOT NULL, section TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '',
@@ -5,7 +6,8 @@ CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY, name TEXT NOT NULL, se
 -- Every item has at least one variant (label '' when there is no size or colour). stock NULL = unlimited.
 CREATE TABLE IF NOT EXISTS variants (id INTEGER PRIMARY KEY AUTOINCREMENT, item_id INTEGER NOT NULL, label TEXT NOT NULL DEFAULT '',
   stock INTEGER CHECK (stock IS NULL OR stock >= 0), UNIQUE (item_id, label));
-CREATE TABLE IF NOT EXISTS images (id INTEGER PRIMARY KEY AUTOINCREMENT, item_id INTEGER NOT NULL, data BLOB NOT NULL);
+-- A photo is either a file in public/ (url) or an upload from the dashboard (data).
+CREATE TABLE IF NOT EXISTS images (id INTEGER PRIMARY KEY AUTOINCREMENT, item_id INTEGER NOT NULL, url TEXT, data BLOB);
 CREATE TABLE IF NOT EXISTS requests (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new',
   created_at TEXT NOT NULL DEFAULT (datetime('now')), done_at TEXT,
   name TEXT NOT NULL, phone TEXT NOT NULL, email TEXT NOT NULL DEFAULT '', region TEXT NOT NULL DEFAULT '', address TEXT NOT NULL DEFAULT '', message TEXT NOT NULL DEFAULT '',

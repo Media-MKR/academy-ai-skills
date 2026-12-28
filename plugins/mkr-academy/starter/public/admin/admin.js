@@ -72,7 +72,7 @@ const pages = {
   items: { label: 'العروض', async show() {
     const list = await call('items');
     view.innerHTML = head(pages.items.label, '<button class="btn" id="add">إضافة</button>') + table(['', 'الاسم', 'القسم', 'السعر', ...(has('order') ? ['المخزون'] : []), ''], list.map((i) =>
-      `<tr><td>${i.images[0] ? `<img src="${i.images[0]}" alt="">` : ''}</td><td>${esc(i.name)} ${i.hidden ? '<span class="tag">مخفي</span>' : ''}</td><td>${esc(i.section)}</td><td>${i.price == null ? 'حسب الطلب' : cash(i.price)}</td>
+      `<tr><td>${i.images[0] ? `<img src="${esc(i.images[0].src)}" alt="">` : ''}</td><td>${esc(i.name)} ${i.hidden ? '<span class="tag">مخفي</span>' : ''}</td><td>${esc(i.section)}</td><td>${i.price == null ? 'حسب الطلب' : cash(i.price)}</td>
       ${has('order') ? `<td>${i.variants.map((v) => `${esc(v.label)} ${v.stock === null ? 'غير محدود' : v.stock || '<span class="tag bad">نفد</span>'}`).join('، ')}</td>` : ''}<td><button class="small" data-open="${i.id}">تعديل</button></td></tr>`), 'أضف أول عرض ليظهر في موقعك.');
     $('#add').onclick = () => itemForm();
     for (const b of $$('[data-open]', view)) b.onclick = () => itemForm(list.find((i) => i.id === Number(b.dataset.open)));
@@ -166,7 +166,7 @@ function itemForm(i = { variants: [{ label: '', stock: has('order') ? 0 : null }
   modal(`<h1>${i.id ? 'تعديل' : 'إضافة'}</h1><form><div class="row">${field('name', 'الاسم', i.name, 'text', 'required')}${field('section', 'القسم', i.section)}${cashField('price', 'السعر، فارغ = حسب الطلب', i.price)}${cashField('cost', 'تكلفته عليك', i.cost)}</div>${area('description', 'الوصف', i.description)}
     ${stocked ? `<h2>المخزون حسب المقاس أو اللون</h2><div id="variants">${i.variants.map(variantRow).join('')}</div><button type="button" class="small" id="more">سطر آخر</button>` : ''}
     <label class="check"><input type="checkbox" name="hidden" ${i.hidden ? 'checked' : ''}> مخفي عن الموقع</label><label>صور<input type="file" id="files" accept="image/*" multiple></label>
-    <div class="thumbs">${i.images.map((src) => `<button type="button" data-img="${src.split('/').pop()}" aria-label="حذف الصورة"><img src="${src}" alt=""></button>`).join('')}</div>
+    <div class="thumbs">${i.images.map((x) => `<button type="button" data-img="${x.id}" aria-label="حذف الصورة"><img src="${esc(x.src)}" alt=""></button>`).join('')}</div>
     <p><button class="btn">حفظ</button> ${i.id ? '<button type="button" class="small danger" id="del">حذف</button>' : ''}</p></form>`);
   if (stocked) {
     $('#more').onclick = () => $('#variants').insertAdjacentHTML('beforeend', variantRow());

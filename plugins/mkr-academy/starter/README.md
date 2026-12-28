@@ -5,7 +5,7 @@ Cloudflare Worker (`src/worker.js`) + D1 database (`schema.sql`) + plain pages (
 `src/site.js` says which kinds of requests the site takes. Everything else follows it.
 
 ## Commands
-`npm run setup` password file and local database · `npm run dev` see it locally · `npm test` · `npm run check` page mistakes · `npm run publish-site` go online
+`npm run setup` password file and local database · `npm run content` the student's content · `npm run dev` see it locally · `npm test` · `npm run check` page mistakes · `npm run publish-site` go online
 
 `node tools/shot.mjs <address or file> [name]` pictures of a page on phone and desktop · `node tools/photo.mjs <photo> <name> [width]` light WebP in `public/img/`
 
@@ -32,6 +32,6 @@ Request fields: always `kind`, `name`, `phone`; optional `email`, `message`, `it
 </script>
 ```
 
-New texts the student should edit: add the key to the `settings` insert in `schema.sql` and run `npm run setup`; it appears in the dashboard. Keys starting with `_` stay private.
+The student's texts, hours, items and photos go in `content.sql`; `npm run content` applies them here and the first publish puts them online. A new kind of text: add its key to the `settings` insert in `schema.sql`, run `npm run setup`, and it appears in the dashboard. Keys starting with `_` stay private.
 
 Already handled: prices computed on the server, stock moves once, no double booking, login limit, spam limit, private costs, Excel export.

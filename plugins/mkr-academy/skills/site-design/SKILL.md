@@ -47,7 +47,7 @@ Before building, write `design.md` (about 20 lines), then follow it on every pag
 
 ## 3. Build
 
-Replace `public/index.html` and add the other pages as plain HTML, CSS and JS in `site/public/`. Data and forms go through `/lib.js` and the API in `../../starter/README.md`. Prices, texts and photos that the student will change come from the database, so the dashboard controls them.
+Replace `public/index.html` and add the other pages as plain HTML, CSS and JS in `site/public/`. Data and forms go through `/lib.js` and the API in `../../starter/README.md`. Prices, texts and photos that the student will change come from the database, so the dashboard controls them: write them in `content.sql` and run `npm run content`.
 
 - Build and check at 375 px first, then desktop. Touch targets 44 px. No sideways scrolling.
 - Arabic: `lang="ar" dir="rtl"`, logical CSS (`margin-inline`, `inset-inline`), no letter-spacing, never split a word into letters. Phone numbers and prices stay readable left to right.

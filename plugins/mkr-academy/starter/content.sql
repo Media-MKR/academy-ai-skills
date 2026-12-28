@@ -1,0 +1,8 @@
+-- The student's real content: texts, hours, items, photos. Applied on this computer with `npm run content`,
+-- and online by the first publish only. After that the dashboard is the place to change things.
+-- Amounts are whole numbers of the smallest unit (TND 49 = 49000, EUR 49 = 4900). price NULL = on request, stock NULL = unlimited.
+--
+-- UPDATE settings SET value = 'اسم المشروع' WHERE key = 'name';
+-- INSERT OR REPLACE INTO items (id, name, section, description, price, cost) VALUES (1, 'اسم المنتج', 'القسم', 'الوصف', 49000, 20000);
+-- INSERT OR REPLACE INTO variants (id, item_id, label, stock) VALUES (1, 1, 'M', 5), (2, 1, 'L', 3);
+-- INSERT OR REPLACE INTO images (id, item_id, url) VALUES (1, 1, '/img/product.webp');

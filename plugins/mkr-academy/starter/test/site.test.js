@@ -11,6 +11,8 @@ import { problems, secrets } from '../tools/check.mjs';
 Object.assign(SITE, { kinds: ['order', 'digital', 'booking', 'quote', 'contact'], decimals: 3, timezone: 'Africa/Tunis', regions: [] });
 const db = new DatabaseSync(':memory:');
 db.exec(readFileSync(new URL('../schema.sql', import.meta.url), 'utf8'));
+// Own hours, so the student's real ones never break the tests.
+db.exec("UPDATE settings SET value='09:00-12:00, 14:00-18:00' WHERE key='hours_1'; UPDATE settings SET value='' WHERE key='hours_0'; UPDATE settings SET value='30' WHERE key='slot_minutes'; UPDATE settings SET value='' WHERE key='closed_days'");
 const stmt = (sql, args = []) => ({
   bind: (...a) => stmt(sql, a),
   first: async () => db.prepare(sql).get(...args) ?? null,
@@ -80,6 +82,18 @@ test('order: server price, stock moves once, return, profit', async () => {
   assert.equal((await patch(b.id, { status: 'confirmed' })).status, 409, 'last piece is sold once');
   assert.equal(await stock(id, 'L'), 0);
   assert.equal((await api(`admin/items/${id}`, 'DELETE')).status, 409);
+});
+
+test('photos: a file from public/ or an upload', async () => {
+  const { id } = (await api('admin/items', 'POST', { name: 'صورة', price: '1', variants: [{ label: '', stock: null }] })).data;
+  db.exec(`INSERT INTO images (item_id,url) VALUES (${id},'/img/a.webp')`);
+  const webp = new TextEncoder().encode('RIFF0000WEBP');
+  const up = await worker.fetch(new Request(`http://localhost/api/admin/items/${id}/images`, { method: 'POST', headers: { cookie }, body: webp }), env);
+  assert.equal(up.status, 201);
+  const [file, upload] = (await api('site')).data.items.find((i) => i.id === id).images;
+  assert.equal(file, '/img/a.webp');
+  assert.equal((await api(upload.replace('/api/', ''))).data, 'RIFF0000WEBP');
+  assert.equal((await api('admin/items')).data.find((i) => i.id === id).images[0].src, '/img/a.webp');
 });
 
 test('booking: only real free slots, never twice', async () => {

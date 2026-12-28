@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "setup": "node tools/setup.mjs",
+    "content": "wrangler d1 execute DB --local --file=content.sql --yes",
     "dev": "wrangler dev",
     "test": "node --test",
     "check": "node tools/check.mjs",

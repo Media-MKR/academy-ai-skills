@@ -15,6 +15,9 @@ if (published()) {
 const out = read('npx wrangler deploy');
 console.log(out);
 run('npx wrangler d1 execute DB --remote --file=schema.sql --yes');
+// Content goes online only while the online site is still empty, so it can never overwrite the dashboard.
+const [{ n }] = JSON.parse(read('npx wrangler d1 execute DB --remote --json --command "SELECT (SELECT count(*) FROM items) + (SELECT count(*) FROM requests) AS n"'))[0].results;
+if (n === 0 && /^\s*(INSERT|UPDATE)/im.test(readFileSync('content.sql', 'utf8'))) run('npx wrangler d1 execute DB --remote --file=content.sql --yes');
 run('npx wrangler secret bulk .dev.vars');
 
 const url = /https:\/\/[^\s]+\.workers\.dev/.exec(out)?.[0];
