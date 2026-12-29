@@ -22,7 +22,9 @@ A site is judged by its pictures first. Look for the student's photos. When ther
 
 1. You have an image tool (Codex and ChatGPT do): make 3 or 4 mood pictures: the place, the material, the hands at work, with the brand's light and colours and the ratio needed. Save them in `photos/`.
 2. You have none: draw a large illustration. It is a real drawing for this trade in SVG or CSS: layered shapes, folds, seams, texture, shadow, two or three tones for each colour. A flat symbol the size of an icon does not carry a first screen.
-3. Pictures of the product itself must be the student's real photos. A stand-in is saved as `temp-<name>` with `tools/photo.mjs`; the page check refuses to publish it. Real photos come with the content lesson at the latest.
+3. Pictures of the product itself must be the student's real photos. A stand-in is saved as `temp-<name>` with `tools/photo.mjs`; the page check refuses to publish it, except in a trial version.
+4. **Trial version.** The content lesson comes after this one, so many students have no real photos or items yet. They can still finish and go online: every page then carries a visible line `<p data-trial>نسخة تجريبية: المنتجات والصور للتوضيح، والطلبات لا تُنفَّذ بعد</p>` (words adapted to the project) and `<meta name="robots" content="noindex">`. When real items and photos arrive, remove both and check again.
+5. Look closely at every stock or generated picture: no readable name or logo of another brand, on a dial, a label or a screen.
 
 ### Finish line for every page you show
 

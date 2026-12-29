@@ -27,7 +27,7 @@ Write `site-plan.md`, one screen long, with these parts in this order:
 2. **Journey**: from the ad or the search to the finished request, in 4 to 6 steps.
 3. **Pages**: a table with page, what it answers for the customer, sections in order.
 4. **Texts**: headline (a result for the customer, in their words), subheadline, the answers to the 3 biggest doubts, FAQ from real questions.
-5. **Items**: the products, services or treatments to enter, with price or "on request".
+5. **Items**: the products, services or treatments to enter, with price or "on request". The student has no list yet: write 4 to 6 example items inside the price range they gave, named by what they look like, say so in the plan, and keep "real items" under Missing. The site is then a trial version (see `site-design`, Pictures).
 6. **Missing**: facts the student must give, and the list of photos needed with what each one shows.
 
 | Kind | Pages | Sections that decide |
@@ -42,4 +42,4 @@ Every section must carry information no other section has. Remove a section that
 
 ## 3. Approval
 
-Show the project and the plan as one short summary: customer, main button, pages, what is missing. Ask: does this fit, or what do we change? Once they agree, update `PROJECT.md`: next skill `mkr-academy:site-design`, and begin it at once.
+Show the project and the plan as one short summary: customer, main button, pages, what is missing, as at most 5 short questions with "or choose for me". A fee, a guarantee or a phone number is never chosen for them: it stays off the page until they give it. Ask: does this fit, or what do we change? Once they agree, update `PROJECT.md`: next skill `mkr-academy:site-design`, and begin it at once.

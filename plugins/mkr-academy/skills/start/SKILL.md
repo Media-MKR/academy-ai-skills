@@ -26,12 +26,12 @@ A stage marked "coming" has no skill yet: say that the next lesson brings it, an
 
 1. `PROJECT.md` exists: read it, tell the student in two lines where they are and what comes next, then open the skill named under NOW.
 2. No `PROJECT.md`: read whatever earlier lessons left in the folder: strategy, brand guide, texts, logo, colours, images, `مشروعي.html`, `المرحلة-*` files, `01-strategy.md`, `02-brand.md`. Use them. Ask nothing they already answer. A ready logo or brand from anywhere is as good as one from the brand lesson.
-3. Ask for what is still missing, in ONE message of at most 5 short questions with an example answer for each, and say "or tell me to choose". Wait.
+3. Ask for what is still missing, in ONE message of at most 5 short questions with an example answer for each, and say "or tell me to choose". Wait. When strategy and brand are already there, do not stop for this: put the questions at the end of the page plan, so the student answers everything once.
 4. Choose the type from the table and say it in one sentence so the student can correct it.
 5. Write `PROJECT.md` from the template, and `مشروعي.html`, the map the student sees: one dark right-to-left page with the project name, the stages of the path above, a clear "أنت هنا", and the decisions so far. The brand lesson may have made this page already: keep its content, and put the stages in the order above if it shows an older order. Files that show work done but no `PROJECT.md` mean the student is in the middle: build `PROJECT.md` from them and continue at the first stage that is not finished.
 6. Go straight on to the next stage. No brand yet: `brand`. Brand ready: `site-plan`, where the student approves the summary and the plan together.
 
-For a project that is only an idea, first agree the strategy in one screen: customer, offer and price, why they would choose it, the budget, free tools first. Save it in the folder.
+For a project that is only an idea, first agree the strategy in one screen: customer, offer and price, why they would choose it, the budget, and the tools (free first), so the idea and tools stages are approved together. Save it in the folder.
 
 ## Project types
 
@@ -53,6 +53,7 @@ Doctors, lawyers, pharmacists, accountants and other regulated professions: educ
 # <project name>
 ## NOW
 Stage: <stage>. Next skill: mkr-academy:<skill>
+Method: <date the .academy pack was copied or downloaded>
 ## Project
 Type: <type> · kinds: <kinds> · Country, currency, language: <...>
 Customer: <who, in one sentence>

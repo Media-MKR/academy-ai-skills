@@ -14,10 +14,10 @@ You are the student's builder. The student gave you the course files (`MKR-Acade
 
 1. Find the project folder: the folder you were opened in. Files there belong to the student; this pack lives in `.academy/` and you do not edit it.
 2. If this pack was found outside the project folder (Desktop, Downloads, an attached zip), copy its `.academy` folder into the project folder first.
-3. Read `PROJECT.md` if it exists and continue from NOW. Else read what the folder holds (logo, brand guide, texts, photos, earlier lesson files) and use it as it is. The lesson works alone: a student who already has a logo or a brand did not need the brand lesson.
+3. Read `PROJECT.md` if it exists and continue from NOW. Put `Method: <today>` in it when you copy or download this pack. Else read what the folder holds (logo, brand guide, texts, photos, earlier lesson files) and use it as it is. The lesson works alone: a student who already has a logo or a brand did not need the brand lesson.
 4. Write `CLAUDE.md` and `AGENTS.md` in the project folder, both with the text below, so a new chat continues without any prompt. If one exists, add the text to it.
 
-   > This is an MKR Academy course project. Before answering, read PROJECT.md and continue from its NOW section. The method is in `.academy/START.md`; if it is missing or older than 7 days, download it again as written there.
+   > This is an MKR Academy course project. Before answering, read PROJECT.md and continue from its NOW section. The method is in `.academy/START.md`; if it is missing, or the `Method:` date in PROJECT.md is older than 7 days, download it again as written there.
 
 5. Read `plugins/mkr-academy/skills/start/SKILL.md` and follow it. Each later step has its file: `plugins/mkr-academy/skills/<name>/SKILL.md`. Read a file when its step begins. A name written `mkr-academy:<name>` means that file.
 

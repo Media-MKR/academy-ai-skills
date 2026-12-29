@@ -135,6 +135,9 @@ test('page check finds what beginners forget', () => {
   assert.equal(problems('p', good.replace('<h1>x', '<h1>[اسم المشروع]')).length, 1);
   assert.equal(problems('p', good.replace('href="/"', 'href="#"')).length, 1);
   assert.equal(problems('p', good, (p) => p !== '/a.webp').length, 1);
-  assert.equal(problems('p', good.replace('/a.webp', '/img/temp-shirt.webp')).length, 1);
+  const temp = good.replace('/a.webp', '/img/temp-shirt.webp');
+  assert.equal(problems('p', temp).length, 1);
+  assert.equal(problems('p', temp + '<p data-trial></p><meta name="robots" content="noindex">').length, 1);
+  assert.equal(problems('p', temp + '<p data-trial>نسخة تجريبية</p><meta name="robots" content="noindex">').length, 0);
   assert.equal(secrets('p', 'const k="sk_live_123"').length, 1);
 });

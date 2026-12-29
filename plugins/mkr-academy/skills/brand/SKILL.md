@@ -11,10 +11,10 @@ Professional level, as if a specialised agency did it. Read `PROJECT.md` and the
 
 Each step ends with a page or picture shown to the student and one question. They agree, change something, or let you choose.
 
-1. **Customer and position.** Who buys, what they fear, 3 to 5 competitors found online, the one difference the project can prove. One screen, saved with the strategy.
+1. **Customer and position.** Who buys, what they fear, 3 to 5 competitors found online, the one difference the project can prove. One screen, saved with the strategy. If the strategy was just written, do both together and ask once.
 2. **Name and tone.** Keep the student's name if they have one. Else propose 3 names with the reason, and check each for an existing business or domain. Tone: 3 words and 3 example sentences in the customer's dialect.
 3. **Logo.** A short creative brief, then 3 directions that are really different ideas, in black and white only, on one page, each also at 32 px. The student picks one; develop that one. Then colours with hex codes and readable contrast, and fonts with full Arabic support and a free licence.
-4. **Files.** In `logo/brand/`: SVG and PNG, horizontal, square, icon, light and dark, profile picture and cover. Convert the text in the logo to outlines, so it looks the same on every computer.
+4. **Files.** In `logo/brand/`: SVG and PNG, horizontal, square, icon, light and dark, profile picture and cover. Convert the text in the logo to outlines, so it looks the same on every computer: download the chosen font from Google Fonts into the project and use a small tool such as `opentype.js`; check Arabic letters are joined in the result.
 5. **Guide.** One page: logo and clear space, what not to do, colours, fonts, tone, and 3 real applications (post, packaging or office, phone screen).
 6. **Texts.** Tagline, short presentation, the offer, answers to the usual questions, reply messages. Only facts the student gave.
 

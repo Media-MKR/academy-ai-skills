@@ -11,7 +11,8 @@ export function problems(name, html, exists = () => true) {
   if (!/<html[^>]*\blang=/.test(body)) add('no lang on <html>');
   if (/<html[^>]*lang="ar/.test(body) && !/<html[^>]*dir="rtl"/.test(body)) add('Arabic page without dir="rtl"');
   if (!/name="viewport"/.test(body)) add('no viewport tag, it will break on phones');
-  if (/\/temp-[\w-]+\.(webp|jpe?g|png)/.test(body)) add('a temporary picture (temp-...) is still there');
+  const trial = /<\w+[^>]*\bdata-trial\b[^>]*>\s*[^<\s]/.test(body) && /name="robots"[^>]*noindex/.test(body); // visible trial line + hidden from Google
+  if (!trial && /\/temp-[\w-]+\.(webp|jpe?g|png)/.test(body)) add('a temporary picture (temp-...) is still there');
   if (!/<title>[^<]+<\/title>/.test(body)) add('no title');
   if (!/name="description"/.test(body)) add('no description for Google');
   if ((body.match(/<h1[\s>]/g) ?? []).length !== 1) add('needs exactly one h1');

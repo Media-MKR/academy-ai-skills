@@ -5,7 +5,7 @@ description: Use when a reviewed course site should go online or be updated onli
 
 # Put the site online
 
-Publish only after the `review` skill passed on the last change and the student said yes, in any words, to your question "put this version online?". A yes to a design or a plan is not a yes to publishing.
+Publish only after the `review` skill passed on the last change and the student said yes, in any words, to your question "put this version online?". A yes to a design or a plan is not a yes to publishing. For a trial version, say in the question that visitors will see the trial line, and that no advertising starts before the real items are in.
 
 Explain first, in these words or simpler: "موقعك الآن ملفات في حاسوبك لا يراها غيرك. Cloudflare شركة عندها حواسيب في كل العالم. نرسل لها الملفات، فتعطيك رابطًا يفتحه أي شخص، وتحفظ طلبات زبائنك في قاعدة بيانات. الخطة المجانية تكفي للبداية."
 
