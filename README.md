@@ -17,18 +17,32 @@
 
 ## التثبيت
 
-تحتاج [Git](https://git-scm.com) و[Node.js](https://nodejs.org) (22.13 أو أحدث). في Claude Code اكتب السطرين، واحدا بعد الآخر:
+تحتاج [Git](https://git-scm.com/downloads/win) و[Node.js](https://nodejs.org) (22.13 أو أحدث). افتح مجلد مشروعك في Claude Code والصق في المحادثة:
+
+> ثبّت مهارات أكاديمية MKR بهذا الأمر، وقل لي هل نجح:
 
 <div dir="ltr">
 
 ```
-/plugin marketplace add Media-MKR/academy-ai-skills
-/plugin install mkr-academy@mkr-academy
+"$CLAUDE_CODE_EXECPATH" plugin install mkr-academy --marketplace Media-MKR/academy-ai-skills
 ```
 
 </div>
 
-ثم أغلق المحادثة وافتح محادثة جديدة.
+ثم افتح محادثة جديدة في نفس المجلد.
+
+## التحديث
+
+الصق في المحادثة: «حدّث مهارات أكاديمية MKR بهذين الأمرين»، ومعها:
+
+<div dir="ltr">
+
+```
+"$CLAUDE_CODE_EXECPATH" plugin marketplace update mkr-academy
+"$CLAUDE_CODE_EXECPATH" plugin update mkr-academy@mkr-academy
+```
+
+</div>
 
 ## كيف تبدأ
 
