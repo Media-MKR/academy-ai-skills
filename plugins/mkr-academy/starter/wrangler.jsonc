@@ -4,7 +4,7 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
-  // No database_id on purpose: Cloudflare creates the database on the first publish and Wrangler writes the id here.
+  // No database_id on purpose: Cloudflare creates the database on the first publish and keeps it attached to this site name.
   "d1_databases": [{ "binding": "DB" }],
   "observability": { "enabled": true }
 }
