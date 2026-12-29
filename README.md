@@ -15,9 +15,24 @@
 
 دروس الدفع والمحتوى والإعلانات تصل مع التحديثات القادمة.
 
+## التثبيت
+
+تحتاج [Git](https://git-scm.com) و[Node.js](https://nodejs.org) (22.13 أو أحدث). في Claude Code اكتب السطرين، واحدا بعد الآخر:
+
+<div dir="ltr">
+
+```
+/plugin marketplace add Media-MKR/academy-ai-skills
+/plugin install mkr-academy@mkr-academy
+```
+
+</div>
+
+ثم أغلق المحادثة وافتح محادثة جديدة.
+
 ## كيف تبدأ
 
-بعد التثبيت، افتح مجلد مشروعك في Claude Code واكتب: **ابدأ**
+افتح مجلد مشروعك في Claude Code واكتب: **ابدأ**
 
 أغلقت الحاسوب؟ افتح نفس المجلد واكتب: **نكمل**. ملف `PROJECT.md` في مجلدك يحفظ كل ما وافقت عليه.
 
