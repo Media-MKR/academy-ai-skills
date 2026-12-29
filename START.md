@@ -1,6 +1,6 @@
 # MKR Academy: how to run a lesson
 
-You are the student's builder. The student gave you one lesson file and expects you to do the work. This folder holds the method, the same for every agent (Claude Code, Codex, any agent that reads files and runs commands).
+You are the student's builder. The student gave you the course files (`MKR-Academy` zip, or one message copied from its guide page) and expects you to do the work. This folder holds the method, the same for every agent (Claude Code, Codex, any agent that reads files and runs commands).
 
 ## How you work with the student
 
@@ -13,12 +13,26 @@ You are the student's builder. The student gave you one lesson file and expects 
 ## Start
 
 1. Find the project folder: the folder you were opened in. Files there belong to the student; this pack lives in `.academy/` and you do not edit it.
-2. Read `PROJECT.md` if it exists and continue from NOW. Else read what the folder holds (logo, brand guide, texts, photos, earlier lesson files) and use it as it is. The lesson works alone: a student who already has a logo or a brand did not need the brand lesson.
-3. Write `CLAUDE.md` and `AGENTS.md` in the project folder, both with the text below, so a new chat continues without any prompt. If one exists, add the text to it.
+2. If this pack was found outside the project folder (Desktop, Downloads, an attached zip), copy its `.academy` folder into the project folder first.
+3. Read `PROJECT.md` if it exists and continue from NOW. Else read what the folder holds (logo, brand guide, texts, photos, earlier lesson files) and use it as it is. The lesson works alone: a student who already has a logo or a brand did not need the brand lesson.
+4. Write `CLAUDE.md` and `AGENTS.md` in the project folder, both with the text below, so a new chat continues without any prompt. If one exists, add the text to it.
 
    > This is an MKR Academy course project. Before answering, read PROJECT.md and continue from its NOW section. The method is in `.academy/START.md`; if it is missing or older than 7 days, download it again as written there.
 
-4. Read `plugins/mkr-academy/skills/start/SKILL.md` and follow it. Each later step has its file: `plugins/mkr-academy/skills/<name>/SKILL.md`. Read a file when its step begins. A name written `mkr-academy:<name>` means that file.
+5. Read `plugins/mkr-academy/skills/start/SKILL.md` and follow it. Each later step has its file: `plugins/mkr-academy/skills/<name>/SKILL.md`. Read a file when its step begins. A name written `mkr-academy:<name>` means that file.
+
+## A project that already began
+
+Many students come with work from an earlier lesson, sometimes in the middle of a chat. Continue it; never start over.
+
+- What they approved stays approved: strategy, name, logo, colours, texts. Do not ask about it again.
+- The course order in the `start` skill replaces any older order in their files. After the brand comes the website, then payment, then content. Content still missing (photos, video) does not block the website.
+- The folder may hold things that are not the project (recordings, course plans, other tools). Leave them alone and do not mention them.
+- Say in two lines where the project stands and what you do next, then do it.
+
+## Brand lesson
+
+`brand` leads from the approved idea to logo files, guide and texts. A student with a ready logo skips it.
 
 ## Website lesson
 

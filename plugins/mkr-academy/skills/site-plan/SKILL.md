@@ -12,6 +12,7 @@ Read `PROJECT.md` and the brand and text files first. Without `PROJECT.md`, use 
 The same tested base serves every student: Cloudflare Worker + D1 database + dashboard. It lives in `../../starter` next to this skill's folder.
 
 1. Run one command, with the full path of `../../tools/new-site.mjs` and a short Latin name for the project: `node <path>/new-site.mjs . zoghba`. Tell the student in one sentence that you are preparing the site on their computer and that nothing is public. It copies, installs, creates the local database and the dashboard password, and runs the tests. It refuses to touch an existing `site/`.
+   A `site/` made before this method (no `package.json` in it) is not the base: rename it to `old-site/`, tell the student in one sentence that it is kept and that the new site gets a real dashboard and database, and reuse its approved texts and usable pictures. Old notes about Supabase no longer apply.
 2. Edit `site/src/site.js`: kinds, currency, decimals, timezone, prefix, regions.
 
 The base is ready before the plan is shown. If the command is refused or fails, solve that first: nothing after this step works without it.

@@ -12,6 +12,7 @@ if (major < 22 || (major === 22 && minor < 13)) stop('Node.js 22.13 or newer is 
 if (!project || !/^[a-z][a-z0-9-]{1,40}$/.test(name ?? '')) stop('Usage: node new-site.mjs <project folder> <latin-name>, for example: node new-site.mjs . zoghba');
 const site = join(resolve(project), 'site');
 if (existsSync(join(site, 'package.json'))) stop(`${site} already has a site. Continue from it.`);
+if (existsSync(site)) stop(`${site} is an older site, not this base. Rename it to old-site, then run this again.`);
 
 cpSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'starter'), site, { recursive: true, filter: (f) => !/[\\/](node_modules|\.wrangler)([\\/]|$)/.test(f.slice(f.lastIndexOf('starter'))) });
 for (const f of ['package.json', 'wrangler.jsonc', 'package-lock.json']) writeFileSync(join(site, f), readFileSync(join(site, f), 'utf8').replaceAll('"name": "my-site"', `"name": "${name}"`));
