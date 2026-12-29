@@ -25,10 +25,10 @@ A stage marked "coming" has no skill yet: say that the next lesson brings it, an
 ## Do this
 
 1. `PROJECT.md` exists: read it, tell the student in two lines where they are and what comes next, then open the skill named under NOW.
-2. No `PROJECT.md`: read whatever earlier lessons left in the folder: strategy, brand guide, texts, logo, colours, images, `مشروعي.html`, `المرحلة-*` files, `01-strategy.md`, `02-brand.md`. Use them. Ask nothing they already answer.
-3. Ask for what is still missing, in ONE message of at most 5 short questions with an example answer for each. Wait.
+2. No `PROJECT.md`: read whatever earlier lessons left in the folder: strategy, brand guide, texts, logo, colours, images, `مشروعي.html`, `المرحلة-*` files, `01-strategy.md`, `02-brand.md`. Use them. Ask nothing they already answer. A ready logo or brand from anywhere is as good as one from the brand lesson; with none, propose a simple name style, two colours and a font yourself.
+3. Ask for what is still missing, in ONE message of at most 5 short questions with an example answer for each, and say "or tell me to choose". Wait.
 4. Choose the type from the table and say it in one sentence so the student can correct it.
-5. Write `PROJECT.md` from the template and show the summary. Wait for «موافق».
+5. Write `PROJECT.md` from the template and go straight on to `site-plan`: the student approves the summary and the plan together.
 
 ## Project types
 
@@ -67,7 +67,8 @@ Name, tone, colours (hex), fonts, logo file, texts file
 ## Rules in every stage
 
 - Talk to the student in simple Arabic, or in the language they write in. One step at a time, few lines, no code in the chat.
-- The next step starts only after «موافق». When they approve, change something or finish a step, update `PROJECT.md` in the same turn: NOW, Decisions, Missing. It is the only memory that survives a closed computer.
+- You lead: say what is ready, show it, ask one question. The student agrees, asks for a change, or lets you choose, in any words. Never ask them to type or copy a keyword, command or prompt.
+- Decisions wait for the student: plan, design, finished site, going online. Everything between two decisions runs without stopping. When they approve, change something or finish a step, update `PROJECT.md` in the same turn: NOW, Decisions, Missing. It is the only memory that survives a closed computer.
 - Every fact on the site comes from the student or their files. What is unknown goes under Missing and stays off the page. That covers customer reviews, numbers, years of experience, certificates, addresses and prices.
 - No copying of another brand's name, logo or product design.
 - Passwords, keys and card numbers never enter the chat. The student types them where they belong.

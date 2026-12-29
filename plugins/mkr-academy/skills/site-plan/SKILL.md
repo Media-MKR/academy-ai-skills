@@ -11,7 +11,7 @@ Read `PROJECT.md` and the brand and text files first. Without `PROJECT.md`, use 
 
 The same tested base serves every student: Cloudflare Worker + D1 database + dashboard. It lives in `../../starter` next to this skill's folder.
 
-1. Run one command, with the full path of `../../tools/new-site.mjs` and a short Latin name for the project: `node <path>/new-site.mjs . zoghba`. Tell the student first that it copies files into `site/` on their computer and publishes nothing. It copies, installs, creates the local database and the dashboard password, and runs the tests. It refuses to touch an existing `site/`.
+1. Run one command, with the full path of `../../tools/new-site.mjs` and a short Latin name for the project: `node <path>/new-site.mjs . zoghba`. Tell the student in one sentence that you are preparing the site on their computer and that nothing is public. It copies, installs, creates the local database and the dashboard password, and runs the tests. It refuses to touch an existing `site/`.
 2. Edit `site/src/site.js`: kinds, currency, decimals, timezone, prefix, regions.
 
 The base is ready before the plan is shown. If the command is refused or fails, solve that first: nothing after this step works without it.
@@ -41,4 +41,4 @@ Every section must carry information no other section has. Remove a section that
 
 ## 3. Approval
 
-Show the plan as a short summary and ask what to change. After «موافق» update `PROJECT.md`: next skill `mkr-academy:site-design`.
+Show the project and the plan as one short summary: customer, main button, pages, what is missing. Ask: does this fit, or what do we change? Once they agree, update `PROJECT.md`: next skill `mkr-academy:site-design`, and begin it at once.

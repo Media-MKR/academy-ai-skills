@@ -16,4 +16,6 @@ Check it, do not guess. Every line below is a thing you did, with what you saw.
 
 Report to the student in Arabic with three short lists: جاهز, أصلحته, ينقص منك. A site with anything under "ينقص منك" that a customer would notice is not ready: say so.
 
-When it is ready and the student says «موافق», update `PROJECT.md`: next skill `mkr-academy:publish`.
+This check runs by itself after the dashboard and after every change; the student never has to ask for it.
+
+Then open the site and the dashboard for the student, say in three lines what each one does, and ask: put it online now, or change something first? A yes to that question is the permission to publish this version. Update `PROJECT.md`: next skill `mkr-academy:publish`.

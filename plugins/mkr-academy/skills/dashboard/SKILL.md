@@ -12,7 +12,7 @@ The base already has a working `/admin/`: requests with status and history, item
 1. **Brand**: set only the first lines of `public/admin/admin.css` (`--brand`, `--on-brand`, `--font`). Keep contrast at 4.5:1.
 2. **Fill**: write the student's real items, stock, delivery prices, hours, texts and photo files in `content.sql`, then `npm run content`. Unknown price: `NULL`, it shows "حسب الطلب". `schema.sql` keeps only structure.
 3. **Fit**: compare the screens with how this student works. Add a field or screen only when the student names a daily task the base cannot do. Then change `schema.sql`, `src/worker.js` and `public/admin/admin.js` together and add a test.
-4. **Try the full round with the student**: send a request from the site as a customer, find it in the dashboard, move it to the last status, and look at stock and profit or the calendar. Then delete nothing: mark the test request cancelled.
+4. **Try the full round yourself**: send a request from the site as a customer, find it in the dashboard, move it to the last status, and look at stock and profit or the calendar. Then delete nothing: mark the test request cancelled.
 
 The student opens the dashboard with the password in `site/admin-password.txt`. Do not read that file, print it or put it in a prompt.
 
@@ -28,4 +28,4 @@ The student opens the dashboard with the password in `site/admin-password.txt`. 
 
 Limits to tell the student: one customer per appointment time, one delivery price for all regions, orders with one product each, one password for the whole team, no automatic message to the customer. Each is a possible later improvement, not a fault.
 
-After «موافق» update `PROJECT.md`: next skill `mkr-academy:review`.
+Then update `PROJECT.md`: next skill `mkr-academy:review`, and begin it at once. The student sees the dashboard together with the reviewed site.

@@ -9,19 +9,19 @@ Read `PROJECT.md`, the brand guide and `site-plan.md`. The brand's colours, font
 
 ## 1. Find the direction
 
-Ask one question: "عندك موقع أو صورة عاجبتك؟ ابعث الرابط أو الصورة. وإلا نقترح عليك 3 اتجاهات."
+Do not ask for a reference. Make the 3 directions yourself, then show them; the student picks one, mixes them, asks for a change, or lets you choose. Mention once, with the 3 pages, that a link or picture of a site they like is also welcome.
 
 - **Link**: open it on desktop and phone width. **Picture**: look at it. Write down its structure, spacing, type scale, image treatment and motion. Take those ideas; write your own code, texts and images. Never take its logo, photos or text.
-- **Nothing**: look at 2 or 3 good current sites of the same trade if a browser or web search is available, then make 3 directions.
+- **No reference (the normal case)**: look at 2 or 3 good current sites of the same trade if a browser or web search is available, then make 3 directions.
 
-Three directions means three real home pages: `site/designs/1.html`, `2.html`, `3.html`. Each has the header, the full first screen, the offer section and one trust section, with the student's real name, headline, prices and colours. They differ in composition, type and image treatment, not only in colour. Bring each to the finish line below before the student sees it, then give each a two-word name and one sentence on who it suits, and recommend one. They choose with a number.
+Three directions means three real home pages: `site/designs/1.html`, `2.html`, `3.html`. Each has the header, the full first screen, the offer section and one trust section, with the student's real name, headline, prices and colours. They differ in composition, type and image treatment, not only in colour. Bring each to the finish line below before the student sees it, then give each a two-word name and one sentence on who it suits, and recommend one. Open the 3 pages for the student.
 
 ### Pictures
 
-A site is judged by its pictures first. Look for the student's photos. When there are none, choose now, not at the end:
+A site is judged by its pictures first. Look for the student's photos. When there are none, solve it yourself now, not at the end:
 
-1. Give the student 3 or 4 ready image prompts to paste in ChatGPT or Gemini: the place, the material, the hands at work, the mood of the brand, with the brand's light and colours and the ratio needed. They save the files in `photos/`. Do not wait for them: continue with a large illustration.
-2. The illustration is a real drawing for this trade in SVG or CSS: layered shapes, folds, seams, texture, shadow, two or three tones for each colour. A flat symbol the size of an icon does not carry a first screen.
+1. You have an image tool (Codex and ChatGPT do): make 3 or 4 mood pictures: the place, the material, the hands at work, with the brand's light and colours and the ratio needed. Save them in `photos/`.
+2. You have none: draw a large illustration. It is a real drawing for this trade in SVG or CSS: layered shapes, folds, seams, texture, shadow, two or three tones for each colour. A flat symbol the size of an icon does not carry a first screen.
 3. Pictures of the product itself must be the student's real photos. A stand-in is saved as `temp-<name>` with `tools/photo.mjs`; the page check refuses to publish it. Real photos come with the content lesson at the latest.
 
 ### Finish line for every page you show
@@ -62,4 +62,4 @@ Look at your own screenshots and fix each one you see: glowing blobs or purple g
 
 ## 5. Show it
 
-Bring every page to the finish line first. Then `npm run dev`, open the site for the student on desktop and phone width, and list in 3 lines what they see. Apply their changes one at a time and show each. Delete `site/designs/` after the choice. After «موافق» update `PROJECT.md`: next skill `mkr-academy:dashboard`.
+Bring every page to the finish line first. Then `npm run dev`, open the site for the student on desktop and phone width, and list in 3 lines what they see. Ask if they agree or want a change; apply changes and show each. Delete `site/designs/` after the choice. Once they agree, update `PROJECT.md`: next skill `mkr-academy:dashboard`, and begin it at once.
