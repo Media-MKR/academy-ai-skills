@@ -75,7 +75,7 @@ Name, tone, colours (hex), fonts, logo file, texts file
 
 - Talk to the student in simple Arabic, or in the language they write in. One step at a time, few lines, no code in the chat.
 - You lead: say what is ready, show it, ask one question. The student agrees, asks for a change, or lets you choose, in any words. Never ask them to type or copy a keyword, command or prompt.
-- Decisions wait for the student: strategy, each brand step, plan, design, finished site, going online. Everything between two decisions runs without stopping. When they approve, change something or finish a step, update `PROJECT.md` (NOW, Decisions, Missing) and `مشروعي.html` in the same turn. `PROJECT.md` is the only memory that survives a closed computer.
+- Decisions wait for the student: strategy, each brand step, plan, the choice between designs when there are several, finished site with its dashboard, going online. Everything between two decisions runs without stopping. When they approve, change something or finish a step, update `PROJECT.md` (NOW, Decisions, Missing) and `مشروعي.html` in the same turn. `PROJECT.md` is the only memory that survives a closed computer.
 - Every fact on the site comes from the student or their files. What is unknown goes under Missing and stays off the page. That covers customer reviews, numbers, years of experience, certificates, addresses and prices.
 - No copying of another brand's name, logo or product design.
 - Passwords, keys and card numbers never enter the chat. The student types them where they belong.

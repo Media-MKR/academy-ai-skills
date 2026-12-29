@@ -60,4 +60,4 @@ Every section must carry information no other section has. Remove a section that
 
 ## 3. Approval
 
-Show the project and the plan as one short summary: customer, main button, pages, what is missing, as at most 5 short questions with "or choose for me". A fee, a guarantee or a phone number is never chosen for them: it stays off the page until they give it. Ask: does this fit, or what do we change? Once they agree, update `PROJECT.md`: next skill `mkr-academy:site-design`, and begin it at once.
+Show the project and the plan as one short summary: customer, main button, pages, what is missing, as at most 5 short questions with "or choose for me". A fee, a guarantee or a phone number is never chosen for them: it stays off the page until they give it. While the delivery fee is unknown, write next to the total, on the order form, that delivery is added and confirmed by phone. Ask: does this fit, or what do we change? Once they agree, update `PROJECT.md`: next skill `mkr-academy:site-design`, and begin it at once.

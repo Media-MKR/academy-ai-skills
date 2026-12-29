@@ -14,7 +14,7 @@ The base already has a working `/admin/`: requests with status and history, item
 3. **Fit**: compare the screens with how this student works. Add a field or screen only when the student names a daily task the base cannot do. Then change `schema.sql`, `src/worker.js` and `public/admin/admin.js` together and add a test.
 4. **Try the full round yourself**: open a customer account from the icon, send a request, see it in the account, leave, enter as `admin` from the same icon, find it in the dashboard, move it to the last status, and look at stock and profit or the calendar. Then delete nothing: mark the test request cancelled. The customer's account shows each new status.
 
-The student opens the dashboard from the account icon of the site, like a customer: login name `admin`, password in `site/admin-password.txt`. `/admin/` also works directly. Do not read that file, print it or put it in a prompt. For your own check, start the local server with a temporary password of yours.
+The student opens the dashboard from the account icon of the site, like a customer: login name `admin`, password in `site/admin-password.txt`. `/admin/` also works directly. Do not read that file, print it or put it in a prompt. For your own check, start the local server with a temporary password of yours: `npx wrangler dev --var ADMIN_PASSWORD:<at least 12 characters>`.
 
 ## What each kind must prove in the test
 

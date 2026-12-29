@@ -16,7 +16,7 @@ This is the case when `PROJECT.md` says the design is kept: an earlier site, or 
 1. Take desktop and phone pictures of the old site (`node tools/shot.mjs ../old-site/index.html before`), or open the picture they chose. This is the target.
 2. Move it into `public/`: same order of sections, same composition, colours, fonts, image treatment. Keep its HTML and CSS where they are good; take prices, items and texts from the database instead of the page.
 3. Correct only what is wrong: empty or broken parts, phone layout, contrast, other brands' names or logos in the pictures, icons and buttons that lead nowhere. Name each correction to the student in the summary.
-4. Give the other pages of the plan the same look, then go to part 2. The finish line below is still the measure; compare your picture with `before` side by side: the student must recognise their design at once.
+4. Give the other pages of the plan the same look, then go to part 2. Use the finish line below for quality (nothing empty, cut, tiny or unreadable); where its sizes differ from the chosen composition, the chosen design wins. Compare your picture with `before` side by side: the student must recognise their design at once.
 
 A chosen picture of another shop gives structure and mood; its logo, photos and texts are never taken.
 
@@ -65,7 +65,7 @@ Before building, write `design.md` (about 20 lines), then follow it on every pag
 Replace `public/index.html` and add the other pages as plain HTML, CSS and JS in `site/public/`. Data and forms go through `/lib.js` and the API in `../../starter/README.md`. Prices, texts and photos that the student will change come from the database, so the dashboard controls them: write them in `content.sql` and run `npm run content`.
 
 - Build and check at 375 px first, then desktop. Touch targets 44 px. No sideways scrolling.
-- Arabic: `lang="ar" dir="rtl"`, logical CSS (`margin-inline`, `inset-inline`), no letter-spacing, never split a word into letters. Phone numbers and prices stay readable left to right.
+- Arabic: `lang="ar" dir="rtl"`, logical CSS (`margin-inline`, `inset-inline`), no letter-spacing, never split a word into letters. Phone numbers, prices and request numbers (`A-1001`) stay readable left to right: wrap them in `<bdi>`.
 - Images: WebP, with width and height, lazy below the first screen. Use the student's photos. A generated picture never pretends to be the student's product, place, team or customer.
 - Motion: a few short CSS transitions that explain something, off under `prefers-reduced-motion`.
 - **Account icon**: every page has it at the top, at every width and never hidden in the phone menu: next to the bag icon when there is one, alone otherwise. One link for everybody, a person drawn as SVG, 44 px:
