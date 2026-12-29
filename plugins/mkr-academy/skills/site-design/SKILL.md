@@ -64,4 +64,4 @@ Look at your own screenshots and fix each one you see: glowing blobs or purple g
 
 ## 5. Show it
 
-Bring every page to the finish line first. Then `npm run dev`, open the site for the student on desktop and phone width, and list in 3 lines what they see. Ask if they agree or want a change; apply changes and show each. Delete `site/designs/` after the choice. Once they agree, update `PROJECT.md`: next skill `mkr-academy:dashboard`, and begin it at once.
+Bring every page to the finish line first. Then `npm run dev` (check that the address it prints shows this project before you send anything to it), open the site for the student on desktop and phone width, and list in 3 lines what they see. Do not wait: the student agrees or asks for changes when the site and dashboard are finished. Apply any change they mention and show it. Delete `site/designs/` after the choice. Then update `PROJECT.md`: next skill `mkr-academy:dashboard`, and begin it at once.

@@ -14,7 +14,7 @@ Check it, do not guess. Every line below is a thing you did, with what you saw.
 5. Site language: no sentence in another language left by mistake.
 6. Legal minimum: contact details, delivery and returns for a shop, and a privacy text that says which data is taken and why. Tell the student that the exact legal rules of their country need checking.
 
-Report to the student in Arabic with three short lists: جاهز, أصلحته, ينقص منك. A site with anything under "ينقص منك" that a customer would notice is not ready for real customers: say so. When only real items and photos are missing, it can go online as a trial version (`site-design`, Pictures).
+Report to the student in Arabic with three short lists: جاهز, أصلحته, ينقص منك. A site with anything under "ينقص منك" that a customer would notice is not ready for real customers: say so. While real items, photos, phone or fees are missing, it can go online as a trial version (`site-design`, Pictures).
 
 This check runs by itself after the dashboard and after every change; the student never has to ask for it.
 
