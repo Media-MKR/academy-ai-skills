@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import worker from '../src/worker.js';
 import { SITE } from '../src/site.js';
-import { profit, cleanPhone, csvCell, daySlots, validHours, addDays, local } from '../src/logic.js';
+import { profit, cleanPhone, phoneKey, csvCell, daySlots, validHours, addDays, local } from '../src/logic.js';
 import { problems, secrets } from '../tools/check.mjs';
 
 Object.assign(SITE, { kinds: ['order', 'digital', 'booking', 'quote', 'contact'], decimals: 3, timezone: 'Africa/Tunis', regions: [] });
@@ -19,7 +19,7 @@ const stmt = (sql, args = []) => ({
   all: async () => ({ results: db.prepare(sql).all(...args) }),
   run: async () => ({ meta: { last_row_id: Number(db.prepare(sql).run(...args).lastInsertRowid) } }),
 });
-const env = { ADMIN_PASSWORD: 'only-for-this-test', DB: { prepare: stmt, batch: async (list) => {
+const env = { ADMIN_PASSWORD: 'only-for-this-test', CUSTOMER_SECRET: 'x'.repeat(64), DB: { prepare: stmt, batch: async (list) => {
   db.exec('BEGIN');
   try { for (const s of list) await s.run(); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; }
 } } };
@@ -41,6 +41,8 @@ test('helpers', () => {
   assert.equal(profit({ ...r, status: 'confirmed' }), 0);
   assert.equal(cleanPhone('00216 98-123-456'), '+21698123456');
   assert.equal(cleanPhone('abc'), null);
+  for (const p of ['20 123 456', '+216 20 123 456', '0021620123456', '21620123456']) assert.equal(phoneKey(p, '216'), '20123456');
+  assert.equal(phoneKey('0612345678', '212'), phoneKey('+212 612 345 678', '212'));
   assert.equal(csvCell('=1+1'), `"'=1+1"`);
   assert.deepEqual(daySlots('09:00-10:00, 14:00-14:45', 30), ['09:00', '09:30', '14:00']);
   assert.ok(validHours('') && !validHours('9-12') && !validHours('12:00-09:00'));
@@ -129,11 +131,52 @@ test('digital, quote, contact', async () => {
   assert.equal((await api('requests', 'POST', { ...who, kind: 'contact' }, { 'cf-connecting-ip': 'spam' })).status, 429);
 });
 
+test('accounts: own requests only, one login form, safe passwords', async () => {
+  const owner = cookie;
+  const order = (json) => api('requests', 'POST', { ...who, kind: 'contact', message: 'x', ...json });
+  cookie = '';
+  const stranger = (await order({})).data, mine = (await order({})).data; // same phone, made before any account
+  const join = (b) => api('account/register', 'POST', { name: 'سلمى', phone: '20000000', password: 'long-enough', ...b });
+  assert.equal((await api('account')).status, 401);
+  assert.equal((await join({ password: 'short' })).status, 400);
+  assert.equal((await join({ claims: [{ id: mine.id, claim: mine.claim }, { id: stranger.id, claim: mine.claim }] })).status, 201);
+  const first = cookie;
+  await order({});
+  const seen = (await api('account')).data;
+  assert.equal(seen.requests.length, 2, 'the proven request and the one made while logged in; not the unproven one with the same phone');
+  assert.ok(!JSON.stringify(seen).match(/cost|notes|pass/));
+  assert.equal((await api('admin/requests')).status, 401, 'a customer never enters the dashboard');
+  assert.equal((await join({ phone: '+216 20 000 000' })).status, 409, 'same number, other spelling');
+  assert.equal((await api('account', 'PATCH', { name: 'سلمى', password: 'another-one', current: 'wrong' })).status, 403);
+  assert.equal((await api('account', 'PATCH', { name: 'سلمى ب', password: 'another-one', current: 'long-enough' })).status, 200);
+  cookie = first;
+  assert.equal((await api('account')).status, 401, 'old session closed by the new password');
+  assert.equal((await api('login', 'POST', { phone: '20000000', password: 'long-enough' })).status, 401);
+  assert.equal((await api('login', 'POST', { phone: '99999999', password: 'long-enough' })).status, 401);
+  assert.equal((await api('login', 'POST', { phone: '20000000', password: 'another-one' })).status, 200);
+  assert.equal((await api('account')).data.name, 'سلمى ب');
+  const good = cookie;
+  cookie = good.replace(/=\d+/, '=999');
+  assert.equal((await api('account')).status, 401, 'changed id');
+  cookie = '';
+  assert.deepEqual((await api('login', 'POST', { phone: 'admin', password: env.ADMIN_PASSWORD })).data, { ok: true, admin: true });
+  assert.deepEqual((await api('account')).data, { admin: true });
+  const [a] = (await api('admin/accounts')).data;
+  const { password } = (await api(`admin/accounts/${a.id}/password`, 'POST')).data;
+  assert.equal((await api('login', 'POST', { phone: '20000000', password })).status, 200);
+  // Logging in to one's own account never gives fresh guesses on the dashboard.
+  const from = { 'cf-connecting-ip': 'guess' };
+  for (let i = 0; i < 5; i++) { await api('login', 'POST', { phone: 'admin', password: 'no' }, from); await api('login', 'POST', { phone: '20000000', password }, from); }
+  assert.equal((await api('login', 'POST', { phone: 'admin', password: env.ADMIN_PASSWORD }, from)).status, 429);
+  cookie = owner;
+});
+
 test('page check finds what beginners forget', () => {
-  const good = '<html lang="ar" dir="rtl"><head><meta name="viewport" content="x"><meta name="description" content="x"><title>x</title></head><h1>x</h1><a href="/">x</a><img src="/a.webp" alt=""></html>';
+  const good = '<html lang="ar" dir="rtl"><head><meta name="viewport" content="x"><meta name="description" content="x"><title>x</title></head><h1>x</h1><a href="/account/">x</a><a href="/">x</a><img src="/a.webp" alt=""></html>';
   assert.deepEqual(problems('p', good), []);
   assert.equal(problems('p', good.replace('<h1>x', '<h1>[اسم المشروع]')).length, 1);
   assert.equal(problems('p', good.replace('href="/"', 'href="#"')).length, 1);
+  assert.equal(problems('p', good.replace('/account/', '/')).length, 1, 'every page has the account icon');
   assert.equal(problems('p', good, (p) => p !== '/a.webp').length, 1);
   const temp = good.replace('/a.webp', '/img/temp-shirt.webp');
   assert.equal(problems('p', temp).length, 1);

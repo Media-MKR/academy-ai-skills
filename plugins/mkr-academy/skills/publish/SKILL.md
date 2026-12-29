@@ -21,7 +21,7 @@ Open each page in their browser for them and say what to press.
 
 Run `npm run publish-site` in `site/`. It is the only way to publish: tests, page check, database backup, deploy, tables, content (first time only), dashboard password, live check. It stops at the first failure.
 
-Then open the live link yourself: every page, one test request, the dashboard login page. The student logs in with `admin-password.txt` and marks the test request cancelled. From now on the live dashboard is where the student changes prices, stock and texts. Changes made in the local dashboard stay on the computer, and a live database with real requests is never overwritten.
+Then open the live link yourself: every page, one test request, the dashboard login page. The student enters from the account icon with `admin` and the password in `admin-password.txt`, and marks the test request cancelled. From now on the live dashboard is where the student changes prices, stock and texts. Changes made in the local dashboard stay on the computer, and a live database with real requests is never overwritten.
 
 Give the student: the site link, the dashboard link, and the sentence "أي تغيير جديد: اطلبه مني بكلامك، نوريهولك على حاسوبك، وكي توافق نحطّو على الإنترنت".
 

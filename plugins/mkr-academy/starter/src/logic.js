@@ -19,6 +19,13 @@ export const cleanPhone = (v) => {
   const p = String(v ?? '').replace(/[\s.()-]/g, '').replace(/^00/, '+');
   return /^\+?\d{8,15}$/.test(p) ? p : null;
 };
+// One key per customer, however the number was typed: +216 20..., 0021620..., 20...
+export const phoneKey = (v, dial) => {
+  const p = cleanPhone(v);
+  if (!p) return null;
+  const d = p.replace('+', '');
+  return (d.startsWith(dial) && (p[0] === '+' || d.length > 10) ? d.slice(dial.length) : d).replace(/^0/, '');
+};
 export const csvCell = (v) => {
   let s = String(v ?? '');
   if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // Excel would run it as a formula

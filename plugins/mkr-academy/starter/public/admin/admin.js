@@ -81,8 +81,17 @@ const pages = {
   customers: { label: 'الزبائن', async show() {
     const by = {};
     for (const r of await call('requests')) (by[r.phone] ??= []).push(r);
+    const accounts = await call('accounts');
     view.innerHTML = head('الزبائن') + table(['الاسم', 'الهاتف', 'الطلبات', 'آخر طلب'], Object.entries(by).map(([phone, rs]) =>
-      `<tr><td>${esc(rs[0].name)}</td><td dir="ltr"><a href="tel:${esc(phone)}">${esc(phone)}</a></td><td>${rs.length} ${rs.some((r) => ['returned', 'no_show'].includes(r.status)) ? '<span class="tag bad">إرجاع أو غياب</span>' : ''}</td><td>${when(rs[0].created_at)}</td></tr>`), 'لا زبائن بعد.');
+      `<tr><td>${esc(rs[0].name)}</td><td dir="ltr"><a href="tel:${esc(phone)}">${esc(phone)}</a></td><td>${rs.length} ${rs.some((r) => ['returned', 'no_show'].includes(r.status)) ? '<span class="tag bad">إرجاع أو غياب</span>' : ''}</td><td>${when(rs[0].created_at)}</td></tr>`), 'لا زبائن بعد.')
+      + '<h2>حسابات الموقع</h2>' + table(['الاسم', 'الهاتف', 'الطلبات', ''], accounts.map((a) =>
+        `<tr><td>${esc(a.name)}</td><td dir="ltr">${esc(a.phone)}</td><td>${a.requests}</td><td><button class="small" data-reset="${a.id}">كلمة سر جديدة</button></td></tr>`), 'لم يفتح أي زبون حسابًا بعد.');
+    for (const b of $$('[data-reset]', view)) b.onclick = async () => {
+      const a = accounts.find((x) => x.id === Number(b.dataset.reset));
+      if (!confirm(`كلمة سر جديدة لحساب ${a.name}؟ القديمة تتوقف. تأكد أولًا أن المتصل هو صاحب الرقم ${a.phone}.`)) return;
+      const { password } = await call(`accounts/${a.id}/password`, { method: 'POST' });
+      modal(`<h2>كلمة السر الجديدة</h2><p>أرسلها إلى ${esc(a.name)}، ويغيّرها من حسابه. لن تظهر مرة ثانية.</p><p dir="ltr"><b>${esc(password)}</b></p>`);
+    };
   } },
 
   money: { label: 'الأرباح والمصاريف', async show(month = '') {

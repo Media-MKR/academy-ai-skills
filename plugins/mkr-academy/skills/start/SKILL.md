@@ -29,7 +29,8 @@ A stage marked "coming" has no skill yet: say that the next lesson brings it, an
 3. Ask for what is still missing, in ONE message of at most 5 short questions with an example answer for each, and say "or tell me to choose". Wait. When strategy and brand are already there, do not stop for this: put the questions at the end of the page plan, so the student answers everything once.
 4. Choose the type from the table and say it in one sentence so the student can correct it.
 5. Write `PROJECT.md` from the template, and `مشروعي.html`, the map the student sees: one dark right-to-left page with the project name, the stages of the path above, a clear "أنت هنا", and the decisions so far. The brand lesson may have made this page already: keep its content, and put the stages in the order above if it shows an older order. Files that show work done but no `PROJECT.md` mean the student is in the middle: build `PROJECT.md` from them and continue at the first stage that is not finished.
-6. Go straight on to the next stage. No brand yet: `brand`. Brand ready: `site-plan`, where the student approves the summary and the plan together.
+6. Look for a site too: a `site/` or `old-site/` folder, an address, a picture they built from. Write it in `PROJECT.md` under Site before now; `site-plan` continues from it.
+7. Go straight on to the next stage. No brand yet: `brand`. Brand ready: `site-plan`, where the student approves the summary and the plan together.
 
 For a project that is only an idea, first agree the strategy in one screen: customer, offer and price, why they would choose it, the budget, and the tools (free first), so the idea and tools stages are approved together. Save it in the folder.
 
@@ -60,6 +61,8 @@ Customer: <who, in one sentence>
 Offer: <what, price or "on request">
 Why us: <the real difference>
 Contact: <phone, WhatsApp, address, hours: or "missing">
+## Site before now
+<none, or: folder / address / picture · design kept: yes, no, ask · what can be reused>
 ## Brand
 Name, tone, colours (hex), fonts, logo file, texts file
 ## Decisions

@@ -17,6 +17,10 @@ CREATE TABLE IF NOT EXISTS requests (id INTEGER PRIMARY KEY AUTOINCREMENT, kind 
 -- Two visitors can never hold the same appointment.
 CREATE UNIQUE INDEX IF NOT EXISTS one_booking_per_slot ON requests (day, slot) WHERE kind = 'booking' AND status <> 'cancelled';
 CREATE TABLE IF NOT EXISTS request_log (id INTEGER PRIMARY KEY, request_id INTEGER NOT NULL, at TEXT NOT NULL DEFAULT (datetime('now')), text TEXT NOT NULL);
+-- A customer's own account. phone is a cleaned key (phoneKey), pass is salt:hash. Links live in their own table so older sites gain accounts without changing requests.
+CREATE TABLE IF NOT EXISTS customers (id INTEGER PRIMARY KEY AUTOINCREMENT, phone TEXT NOT NULL UNIQUE, name TEXT NOT NULL, email TEXT NOT NULL DEFAULT '',
+  region TEXT NOT NULL DEFAULT '', address TEXT NOT NULL DEFAULT '', pass TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE TABLE IF NOT EXISTS customer_requests (request_id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS expenses (id INTEGER PRIMARY KEY, day TEXT NOT NULL, kind TEXT NOT NULL, amount INTEGER NOT NULL, note TEXT NOT NULL DEFAULT '');
 CREATE TABLE IF NOT EXISTS hits (key TEXT NOT NULL, at INTEGER NOT NULL);
 -- Keys starting with _ are never sent to visitors.

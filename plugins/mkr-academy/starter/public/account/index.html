@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>حسابي</title><meta name="description" content="الدخول إلى الحساب ومتابعة الطلبات">
+<!-- Give this page the site's own header, footer, fonts and colours. Keep the ids and account.js. -->
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/account/account.css"></head>
+<body>
+<main id="account">
+  <p><a href="/">العودة إلى الموقع</a></p>
+  <h1>حسابي</h1>
+  <section id="guest" hidden>
+    <form id="enter"><h2>الدخول</h2>
+      <label>رقم الهاتف أو اسم الدخول<input name="phone" required autocomplete="username" dir="ltr"></label>
+      <label>كلمة السر<input name="password" type="password" required autocomplete="current-password" dir="ltr"></label>
+      <p class="error" role="alert"></p><button type="submit">دخول</button>
+      <p class="hint">نسيت كلمة السر؟ اتصل بنا ونعطيك واحدة جديدة.</p></form>
+    <form id="join"><h2>حساب جديد</h2>
+      <label>الاسم<input name="name" required maxlength="80" autocomplete="name"></label>
+      <label>رقم الهاتف<input name="phone" type="tel" required autocomplete="tel" dir="ltr"></label>
+      <label>كلمة السر (8 أحرف على الأقل)<input name="password" type="password" required minlength="8" autocomplete="new-password" dir="ltr"></label>
+      <p class="error" role="alert"></p><button type="submit">أنشئ حسابي</button></form>
+  </section>
+  <section id="member" hidden>
+    <div class="bar"><p id="hello"></p><button id="leave" type="button">خروج</button></div>
+    <h2>طلباتي</h2><div id="mine"></div>
+    <form id="me"><h2>معلوماتي</h2>
+      <label>الاسم<input name="name" required maxlength="80" autocomplete="name"></label>
+      <label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" dir="ltr"></label>
+      <label>المنطقة<input name="region" maxlength="80"></label>
+      <label>العنوان<input name="address" maxlength="250" autocomplete="street-address"></label>
+      <details><summary>تغيير كلمة السر</summary>
+        <label>الحالية<input name="current" type="password" autocomplete="current-password" dir="ltr"></label>
+        <label>الجديدة<input name="password" type="password" minlength="8" autocomplete="new-password" dir="ltr"></label></details>
+      <p class="error" role="alert"></p><button type="submit">حفظ</button></form>
+  </section>
+</main>
+<script type="module" src="/account/account.js"></script>
+</body></html>

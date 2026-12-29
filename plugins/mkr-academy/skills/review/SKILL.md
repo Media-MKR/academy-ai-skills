@@ -10,9 +10,10 @@ Check it, do not guess. Every line below is a thing you did, with what you saw.
 1. In `site/`: `npm test`, then `npm run check`. Fix the cause of each failure. Never edit the test or the checker to get past it.
 2. Open every page at 375 px and at desktop width (`node tools/shot.mjs <address> <name>`) and look at the pictures: overflow, cut Arabic text, broken images, empty sections, unreadable contrast. Then put the phone picture next to the desktop one and go through it section by section: every price, hour, address and button on the desktop is readable on the phone too.
 3. Click every link and button. Send one request of each kind with correct data, one with a wrong phone number, and find the correct one in the dashboard, then set your test requests to cancelled.
-4. Read every sentence as the customer: is it true, does it come from the student, is it said once?
-5. Site language: no sentence in another language left by mistake.
-6. Legal minimum: contact details, delivery and returns for a shop, and a privacy text that says which data is taken and why. Tell the student that the exact legal rules of their country need checking.
+4. Account icon on every page, desktop and phone. New customer account: sees only its own request; wrong password refused; the customer cannot open the dashboard. Leave, then `admin` from the same icon opens the dashboard.
+5. Read every sentence as the customer: is it true, does it come from the student, is it said once?
+6. Site language: no sentence in another language left by mistake.
+7. Legal minimum: contact details, delivery and returns for a shop, and a privacy text that says which data is taken and why, accounts included. Tell the student that the exact legal rules of their country need checking.
 
 Report to the student in Arabic with three short lists: جاهز, أصلحته, ينقص منك. A site with anything under "ينقص منك" that a customer would notice is not ready for real customers: say so. While real items, photos, phone or fees are missing, it can go online as a trial version (`site-design`, Pictures).
 

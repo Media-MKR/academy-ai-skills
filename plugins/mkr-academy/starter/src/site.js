@@ -5,6 +5,7 @@ export const SITE = {
   currency: 'د.ت',
   decimals: 3, // TND 3, EUR/USD/MAD/DZD 2. Amounts are stored as whole numbers of the smallest unit.
   timezone: 'Africa/Tunis',
+  dial: '216', // country code, so 20 123 456 and +216 20 123 456 are the same customer
   prefix: 'A', // request numbers: A-1001
   regions: [], // delivery regions shown in the order form; empty = free text
 };

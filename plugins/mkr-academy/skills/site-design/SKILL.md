@@ -1,6 +1,6 @@
 ---
 name: site-design
-description: Use when the page plan of a course project is approved and the site needs its look, when the student gives a site link or picture they like, has no design idea, or says the site looks ordinary, cheap or AI-made ("التصميم", "ما عجبنيش", "عندي موقع عاجبني", design, redesign).
+description: Use when the page plan of a course project is approved and the site needs its look, when an earlier site or a chosen design has to continue, when the student gives a site link or picture they like, has no design idea, or says the site looks ordinary, cheap or AI-made ("التصميم", "ما عجبنيش", "عندي موقع عاجبني", design, redesign).
 ---
 
 # Give the site its own look
@@ -8,6 +8,19 @@ description: Use when the page plan of a course project is approved and the site
 Read `PROJECT.md`, the brand guide and `site-plan.md`. The brand's colours, fonts and logo are decisions already made: the design serves them.
 
 ## 1. Find the direction
+
+### The design is already chosen
+
+This is the case when `PROJECT.md` says the design is kept: an earlier site, or a picture or link they chose. Make no other directions.
+
+1. Take desktop and phone pictures of the old site (`node tools/shot.mjs ../old-site/index.html before`), or open the picture they chose. This is the target.
+2. Move it into `public/`: same order of sections, same composition, colours, fonts, image treatment. Keep its HTML and CSS where they are good; take prices, items and texts from the database instead of the page.
+3. Correct only what is wrong: empty or broken parts, phone layout, contrast, other brands' names or logos in the pictures, icons and buttons that lead nowhere. Name each correction to the student in the summary.
+4. Give the other pages of the plan the same look, then go to part 2. The finish line below is still the measure; compare your picture with `before` side by side: the student must recognise their design at once.
+
+A chosen picture of another shop gives structure and mood; its logo, photos and texts are never taken.
+
+### No design yet
 
 Do not ask for a reference. Make the 3 directions yourself, then show them; the student picks one, mixes them, asks for a change, or lets you choose. Mention once, with the 3 pages, that a link or picture of a site they like is also welcome.
 
@@ -55,6 +68,11 @@ Replace `public/index.html` and add the other pages as plain HTML, CSS and JS in
 - Arabic: `lang="ar" dir="rtl"`, logical CSS (`margin-inline`, `inset-inline`), no letter-spacing, never split a word into letters. Phone numbers and prices stay readable left to right.
 - Images: WebP, with width and height, lazy below the first screen. Use the student's photos. A generated picture never pretends to be the student's product, place, team or customer.
 - Motion: a few short CSS transitions that explain something, off under `prefers-reduced-motion`.
+- **Account icon**: every page has it at the top, at every width and never hidden in the phone menu: next to the bag icon when there is one, alone otherwise. One link for everybody, a person drawn as SVG, 44 px:
+  `<a class="account" href="/account/" aria-label="حسابي"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></a>`
+  The base does the rest: a customer enters with phone and password, the owner with `admin`. Give `public/account/index.html` the site's header, footer, fonts and colours; keep its ids and `account.js`. Do not write "admin" or "dashboard" anywhere on the public pages.
+- After a request is sent, the thank-you offers a link to `/account/`: a customer who opens an account there finds that request in it.
+- A bag icon stays only when it leads somewhere: the order form of the product chosen last, else the products page. The base takes one product per order.
 - Every form has visible labels, an error message in place, a disabled button while sending, a clear thank-you with the request number, and the hidden trap field `<input name="website" tabindex="-1" autocomplete="off" hidden>`.
 - Page title and `meta name="description"` on every page. One h1.
 

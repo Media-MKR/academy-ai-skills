@@ -27,6 +27,7 @@ Many students come with work from an earlier lesson, sometimes in the middle of 
 
 - What they approved stays approved: strategy, name, logo, colours, texts. Do not ask about it again.
 - The course order in the `start` skill replaces any older order in their files. After the brand comes the website, then payment, then content. Content still missing (photos, video) does not block the website.
+- A design they chose stays chosen, whether it came from a picture, a link, another AI or their own hands. The website lesson then adds what is missing around it: accounts, dashboard, database, publishing. `site-plan` says how for each starting point.
 - The folder may hold things that are not the project (recordings, course plans, other tools). Leave them alone and do not mention them.
 - Say in two lines where the project stands and what you do next, then do it.
 
@@ -40,7 +41,7 @@ Many students come with work from an earlier lesson, sometimes in the middle of 
 |---|---|---|
 | know the project | `start` | answers up to 5 questions, only for what is missing |
 | pages and texts, base prepared | `site-plan` | agrees or changes |
-| 3 designs, then the whole site | `site-design` | picks one or asks for a change |
+| the chosen design continued, or 3 new ones, then the whole site with its account icon | `site-design` | picks one or asks for a change; nothing when the design is already chosen |
 | dashboard filled and branded | `dashboard` | nothing |
 | check and repair | `review` | sees the finished site and dashboard, agrees or changes |
 | online | `publish` | says yes, creates the free Cloudflare account, presses Allow |

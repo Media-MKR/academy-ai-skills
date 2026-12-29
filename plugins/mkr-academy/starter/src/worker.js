@@ -1,5 +1,5 @@
 import { SITE } from './site.js';
-import { STATUS, HOLDS_STOCK, EARNED, total, profit, toUnits, cleanPhone, csvCell, isDay, addDays, local, validHours, daySlots } from './logic.js';
+import { STATUS, HOLDS_STOCK, EARNED, total, profit, toUnits, cleanPhone, phoneKey, csvCell, isDay, addDays, local, validHours, daySlots } from './logic.js';
 
 const BOOKING_DAYS_AHEAD = 60;
 const json = (data, status = 200, headers = {}) => Response.json(data, { status, headers: { 'cache-control': 'no-store', ...headers } });
@@ -45,7 +45,7 @@ async function freeSlots(env, day, s) {
     .filter((t) => !taken.includes(t) && (day > today || t > time));
 }
 
-async function createRequest(env, b, source) {
+async function createRequest(env, b, source, customer) {
   need(SITE.kinds.includes(b.kind), 'نوع الطلب غير مفعّل');
   const s = await settings(env);
   const r = {
@@ -93,7 +93,12 @@ async function createRequest(env, b, source) {
     throw e;
   }
   await log(env, id, source === 'site' ? 'وصل من الموقع' : 'أُضيف يدويًا').run();
-  return { id, number: number(id), total: total(r) };
+  const done = { id, number: number(id), total: total(r) };
+  if (source !== 'site' || !env.CUSTOMER_SECRET) return done;
+  if (customer) await link(env, id, customer.id);
+  // Proof that this browser made the request: an account opened afterwards can take it. A phone number alone proves nothing.
+  else done.claim = toHex(await sign(env.CUSTOMER_SECRET, 'claim:' + id));
+  return done;
 }
 const log = (env, id, line) => q(env, 'INSERT INTO request_log (request_id,text) VALUES (?,?)', id, line);
 
@@ -122,21 +127,114 @@ const enc = new TextEncoder();
 const hmacKey = (secret) => crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
 const toHex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 const sign = async (secret, msg) => crypto.subtle.sign('HMAC', await hmacKey(secret), enc.encode(msg));
+const fromHex = (hex) => Uint8Array.from(hex.match(/../g), (h) => parseInt(h, 16));
+const signed = async (secret, mac, msg) => /^[0-9a-f]{64}$/.test(mac) && crypto.subtle.verify('HMAC', await hmacKey(secret), fromHex(mac), enc.encode(msg));
+const cookie = (name, value, seconds, url) => `${name}=${value}; HttpOnly; SameSite=Strict; Path=/api; Max-Age=${seconds}${url.protocol === 'https:' ? '; Secure' : ''}`;
+// One person at a time in a browser: entering as a customer leaves the dashboard, and the reverse.
+function signIn(data, newCookie, other, url, status = 200) {
+  const res = json(data, status);
+  res.headers.append('set-cookie', newCookie);
+  res.headers.append('set-cookie', cookie(other, '', 0, url));
+  return res;
+}
 async function loggedIn(env, req) {
   const [, exp, mac] = /(?:^|; )sid=(\d+)\.([0-9a-f]{64})/.exec(req.headers.get('cookie') ?? '') ?? [];
-  if (!exp || Number(exp) < Date.now()) return false;
-  return crypto.subtle.verify('HMAC', await hmacKey(env.ADMIN_PASSWORD), Uint8Array.from(mac.match(/../g), (h) => parseInt(h, 16)), enc.encode('session:' + exp));
+  return Boolean(exp) && Number(exp) > Date.now() && signed(env.ADMIN_PASSWORD, mac, 'session:' + exp);
+}
+
+// Customer accounts. The hash is keyed with CUSTOMER_SECRET, so a copy of the database alone is not enough to guess passwords;
+// that is why the rounds can stay low enough for the free plan's processor time.
+async function hash(env, password, salt) {
+  const key = await crypto.subtle.importKey('raw', await sign(env.CUSTOMER_SECRET, 'pw:' + password), 'PBKDF2', false, ['deriveBits']);
+  return toHex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: fromHex(salt), iterations: 20_000 }, key, 256));
+}
+async function newPass(env, password) {
+  need(typeof password === 'string' && password.length >= 8 && password.length <= 100, 'كلمة السر: 8 أحرف على الأقل');
+  const salt = toHex(crypto.getRandomValues(new Uint8Array(16)));
+  return `${salt}:${await hash(env, password, salt)}`;
+}
+async function samePass(env, password, stored) {
+  const [salt, want] = stored.split(':');
+  const got = await hash(env, String(password ?? ''), salt);
+  return signed(env.CUSTOMER_SECRET, toHex(await sign(env.CUSTOMER_SECRET, got)), want); // constant-time compare
+}
+// The session contains part of the password hash: a new password closes every old session.
+const session = (c, exp) => `customer:${c.id}:${exp}:${c.pass.slice(-16)}`;
+async function customerOf(env, req) {
+  const [, id, exp, mac] = /(?:^|; )cid=(\d+)\.(\d+)\.([0-9a-f]{64})/.exec(req.headers.get('cookie') ?? '') ?? [];
+  if (!id || !env.CUSTOMER_SECRET || Number(exp) < Date.now()) return null;
+  const c = await one(env, 'SELECT * FROM customers WHERE id=?', Number(id));
+  return c && (await signed(env.CUSTOMER_SECRET, mac, session(c, exp))) ? c : null;
+}
+async function customerCookie(env, c, url) {
+  const exp = Date.now() + 30 * 86400_000;
+  return cookie('cid', `${c.id}.${exp}.${toHex(await sign(env.CUSTOMER_SECRET, session(c, exp)))}`, 30 * 86400, url);
+}
+const link = (env, request, customer) => q(env, 'INSERT OR IGNORE INTO customer_requests VALUES (?,?)', request, customer).run();
+async function takeClaims(env, customer, claims) {
+  for (const x of Array.isArray(claims) ? claims.slice(0, 5) : []) {
+    if (Number.isInteger(x?.id) && (await signed(env.CUSTOMER_SECRET, String(x.claim), 'claim:' + x.id))) await link(env, x.id, customer);
+  }
+}
+
+async function account(env, req, url, path) {
+  const ip = req.headers.get('cf-connecting-ip') ?? 'local';
+  if (req.method === 'POST' && path === 'register') {
+    const b = await req.json();
+    await limit(env, 'reg:' + ip, 5, 60, 'محاولات كثيرة، أعد المحاولة بعد ساعة');
+    const phone = phoneKey(b.phone, SITE.dial), name = text(b.name, 80, 'الاسم');
+    need(phone, 'رقم الهاتف غير صحيح');
+    const pass = await newPass(env, b.password);
+    need(!(await one(env, 'SELECT 1 x FROM customers WHERE phone=?', phone)), 'لهذا الرقم حساب. ادخل بكلمة السر، أو اتصل بنا إن نسيتها', 409);
+    const c = { pass, id: (await q(env, 'INSERT INTO customers (phone,name,pass) VALUES (?,?,?)', phone, name, pass).run()).meta.last_row_id };
+    await takeClaims(env, c.id, b.claims);
+    return signIn({ ok: true }, await customerCookie(env, c, url), 'sid', url, 201);
+  }
+  if (req.method === 'GET' && path === '' && (await loggedIn(env, req))) return json({ admin: true });
+  const c = await customerOf(env, req);
+  need(c, 'ادخل إلى حسابك', 401);
+  if (req.method === 'GET' && path === '') {
+    const list = await all(env, 'SELECT r.* FROM requests r JOIN customer_requests x ON x.request_id=r.id WHERE x.customer_id=? ORDER BY r.id DESC', c.id);
+    return json({
+      name: c.name, phone: c.phone, email: c.email, region: c.region, address: c.address,
+      // Only what the customer may see: no cost, notes or internal fields.
+      requests: list.map((r) => ({ number: number(r.id), kind: r.kind, status: STATUS[r.kind][r.status], date: r.created_at, item: r.item_name, qty: r.qty, total: total(r), day: r.day, slot: r.slot, tracking: r.tracking })),
+    });
+  }
+  if (req.method === 'PATCH' && path === '') {
+    const b = await req.json();
+    let pass = c.pass;
+    if (b.password) {
+      await limit(env, 'pass:' + c.id, 5, 15, 'محاولات كثيرة، أعد المحاولة بعد ربع ساعة');
+      need(await samePass(env, b.current, c.pass), 'كلمة السر الحالية غير صحيحة', 403);
+      pass = await newPass(env, b.password);
+    }
+    await q(env, 'UPDATE customers SET name=?,email=?,region=?,address=?,pass=? WHERE id=?', text(b.name, 80, 'الاسم'), optional(b.email, 120), optional(b.region, 80), optional(b.address, 250), pass, c.id).run();
+    return json({ ok: true }, 200, { 'set-cookie': await customerCookie(env, { ...c, pass }, url) });
+  }
+  throw new Bad('غير موجود', 404);
 }
 async function login(env, req, url) {
-  const key = 'login:' + (req.headers.get('cf-connecting-ip') ?? 'local');
-  await limit(env, key, 5, 15, 'محاولات كثيرة، أعد المحاولة بعد ربع ساعة');
-  const { password } = await req.json();
+  const ip = req.headers.get('cf-connecting-ip') ?? 'local', tooMany = 'محاولات كثيرة، أعد المحاولة بعد ربع ساعة';
+  const { phone, password, claims } = await req.json();
+  // One login form for everyone: the owner writes "admin" where a customer writes a phone number.
+  if (phone !== undefined && String(phone).trim().toLowerCase() !== 'admin') {
+    // Its own counter, never cleared: otherwise a login to one's own account would give fresh guesses on another one or on the dashboard.
+    await limit(env, 'customer:' + ip, 10, 15, tooMany);
+    const c = await one(env, 'SELECT * FROM customers WHERE phone=?', phoneKey(phone, SITE.dial) ?? '');
+    const right = await samePass(env, password, c?.pass ?? `${'0'.repeat(32)}:${'0'.repeat(64)}`);
+    need(c && right, 'الرقم أو كلمة السر غير صحيحة', 401);
+    await takeClaims(env, c.id, claims);
+    return signIn({ ok: true }, await customerCookie(env, c, url), 'sid', url);
+  }
+  const key = 'login:' + ip;
+  await limit(env, key, 5, 15, tooMany);
   const ok = await crypto.subtle.verify('HMAC', await hmacKey(String(password || '-')), await sign(env.ADMIN_PASSWORD, 'pw'), enc.encode('pw'));
   need(ok, 'كلمة السر غير صحيحة', 401);
   await q(env, 'DELETE FROM hits WHERE key=?', key).run();
   const exp = Date.now() + 12 * 3600_000;
   const sid = `${exp}.${toHex(await sign(env.ADMIN_PASSWORD, 'session:' + exp))}`;
-  return json({ ok: true }, 200, { 'set-cookie': `sid=${sid}; HttpOnly; SameSite=Strict; Path=/api; Max-Age=43200${url.protocol === 'https:' ? '; Secure' : ''}` });
+  return signIn({ ok: true, admin: true }, cookie('sid', sid, 43200, url), 'cid', url);
 }
 
 async function dashboard(env, month) {
@@ -256,6 +354,14 @@ async function admin(env, req, url, path) {
   }
   if (route('DELETE', /^images\/(\d+)$/)) { await q(env, 'DELETE FROM images WHERE id=?', id).run(); return json({ ok: true }); }
 
+  if (route('GET', /^accounts$/)) return json(await all(env, 'SELECT id,name,phone,created_at,(SELECT count(*) FROM customer_requests WHERE customer_id=customers.id) requests FROM customers ORDER BY id DESC'));
+  if (route('POST', /^accounts\/(\d+)\/password$/)) {
+    need(await one(env, 'SELECT 1 x FROM customers WHERE id=?', id), 'غير موجود', 404);
+    const password = toHex(crypto.getRandomValues(new Uint8Array(5)));
+    await q(env, 'UPDATE customers SET pass=? WHERE id=?', await newPass(env, password), id).run();
+    return json({ password });
+  }
+
   if (route('POST', /^expenses$/)) {
     const b = await req.json();
     need(isDay(b.day), 'التاريخ غير صحيح');
@@ -300,12 +406,18 @@ async function handle(req, env) {
     const b = await req.json();
     if (b.website) return json({ ok: true }, 201); // hidden field that only bots fill in
     await limit(env, 'req:' + (req.headers.get('cf-connecting-ip') ?? 'local'), 8, 60, 'وصلتنا طلباتك، سنتصل بك قريبًا');
-    return json(await createRequest(env, b, 'site'), 201);
+    return json(await createRequest(env, b, 'site', await customerOf(env, req)), 201);
   }
 
   need((env.ADMIN_PASSWORD ?? '').length >= 12, 'كلمة سر اللوحة غير مضبوطة: شغّل npm run setup', 500);
+  need((env.CUSTOMER_SECRET ?? '').length >= 32, 'حسابات الزبائن غير مضبوطة: شغّل npm run setup', 500);
   if (req.method === 'POST' && path === 'login') return login(env, req, url);
-  if (req.method === 'POST' && path === 'logout') return json({ ok: true }, 200, { 'set-cookie': 'sid=; HttpOnly; SameSite=Strict; Path=/api; Max-Age=0' });
+  if (path === 'account' || path.startsWith('account/')) return account(env, req, url, path.slice(8));
+  if (req.method === 'POST' && path === 'logout') {
+    const res = json({ ok: true });
+    for (const name of ['sid', 'cid']) res.headers.append('set-cookie', cookie(name, '', 0, url));
+    return res;
+  }
   if (path.startsWith('admin/')) {
     need(await loggedIn(env, req), 'سجّل الدخول', 401);
     return admin(env, req, url, path.slice(6));

@@ -14,7 +14,12 @@ export function sendForm(form, { done, failed }) {
     e.preventDefault();
     const button = form.querySelector('[type=submit]');
     button.disabled = true;
-    try { done(await api('requests', { json: Object.fromEntries(new FormData(form)) })); }
+    try {
+      const r = await api('requests', { json: Object.fromEntries(new FormData(form)) });
+      // Kept for this tab only: lets the customer open an account right after and find this request in it.
+      if (r.claim) sessionStorage.claims = JSON.stringify([...JSON.parse(sessionStorage.claims ?? '[]'), { id: r.id, claim: r.claim }].slice(-5));
+      done(r);
+    }
     catch (err) { failed(err.message); }
     finally { button.disabled = false; }
   });

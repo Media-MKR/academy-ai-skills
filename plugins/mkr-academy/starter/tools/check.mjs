@@ -13,6 +13,7 @@ export function problems(name, html, exists = () => true) {
   if (!/name="viewport"/.test(body)) add('no viewport tag, it will break on phones');
   const trial = /<\w+[^>]*\bdata-trial\b[^>]*>\s*[^<\s]/.test(body) && /name="robots"[^>]*noindex/.test(body); // visible trial line + hidden from Google
   if (!trial && /\/temp-[\w-]+\.(webp|jpe?g|png)/.test(body)) add('a temporary picture (temp-...) is still there');
+  if (!/href="\/account\/?"/.test(body) && !/^account/.test(name)) add('no account icon: the header needs a link to /account/');
   if (!/<title>[^<]+<\/title>/.test(body)) add('no title');
   if (!/name="description"/.test(body)) add('no description for Google');
   if ((body.match(/<h1[\s>]/g) ?? []).length !== 1) add('needs exactly one h1');
@@ -21,7 +22,7 @@ export function problems(name, html, exists = () => true) {
   for (const [, path] of body.matchAll(/(?:src|href)="(\/[^"#?${}]*)/g)) if (!path.startsWith('/api/') && !exists(path)) add(`missing file ${path}`);
   return out;
 }
-export const secrets = (name, s) => (/(sk_live|sk-ant-|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|ADMIN_PASSWORD\s*=\s*\S)/.test(s) ? [`${name}: looks like a secret key inside a public file`] : []);
+export const secrets = (name, s) => (/(sk_live|sk-ant-|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|(ADMIN_PASSWORD|CUSTOMER_SECRET)\s*=\s*\S)/.test(s) ? [`${name}: looks like a secret key inside a public file`] : []);
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const exists = (p) => ['', '.html', '/index.html'].some((x) => existsSync(join('public', p.replace(/\/$/, '') + x)) && (x || /\.\w+$/.test(p) || p === '/'));
